@@ -1,0 +1,563 @@
+# Gerado por scripts/gerar_t4.py. T4 (D47): python -m frpi.bench.e1 --config configs/t4_video.yaml --saida results/T4_<data>
+protocolo:
+  exp_id: T4
+  repeticoes: 1
+  semente: 20261130
+  W: 0
+  T0_c: 63.0
+  espera_max_s: 300
+  spinning: 1
+  cooler: ativo
+configuracoes:
+- id: t4_P1E_S2_C1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1E_S2_C1
+  sistema:
+    modo: vazao
+- id: t4_P1E_S2_C2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1E_S2_C2
+  sistema:
+    modo: vazao
+- id: t4_P1E_S2_C3
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1E_S2_C3
+  sistema:
+    modo: vazao
+- id: t4_P1E_S3_C1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1E_S3_C1
+  sistema:
+    modo: vazao
+- id: t4_P1E_S3_C2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1E_S3_C2
+  sistema:
+    modo: vazao
+- id: t4_P1E_S3_C3
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1E_S3_C3
+  sistema:
+    modo: vazao
+- id: t4_P1E_S4_C1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1E_S4_C1
+  sistema:
+    modo: vazao
+- id: t4_P1E_S4_C2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1E_S4_C2
+  sistema:
+    modo: vazao
+- id: t4_P1E_S4_C3
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1E_S4_C3
+  sistema:
+    modo: vazao
+- id: t4_P1L_S1_C1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1L_S1_C1
+  sistema:
+    modo: vazao
+- id: t4_P1L_S1_C2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1L_S1_C2
+  sistema:
+    modo: vazao
+- id: t4_P1L_S1_C3
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1L_S1_C3
+  sistema:
+    modo: vazao
+- id: t4_P1L_S2_C1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1L_S2_C1
+  sistema:
+    modo: vazao
+- id: t4_P1L_S2_C2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1L_S2_C2
+  sistema:
+    modo: vazao
+- id: t4_P1L_S2_C3
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1L_S2_C3
+  sistema:
+    modo: vazao
+- id: t4_P1L_S3_C1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1L_S3_C1
+  sistema:
+    modo: vazao
+- id: t4_P1L_S3_C2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1L_S3_C2
+  sistema:
+    modo: vazao
+- id: t4_P1L_S3_C3
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1L_S3_C3
+  sistema:
+    modo: vazao
+- id: t4_P1L_S4_C1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1L_S4_C1
+  sistema:
+    modo: vazao
+- id: t4_P1L_S4_C2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1L_S4_C2
+  sistema:
+    modo: vazao
+- id: t4_P1L_S4_C3
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1L_S4_C3
+  sistema:
+    modo: vazao
+- id: t4_P2E_S1_C1_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S1_C1.1
+  sistema:
+    modo: vazao
+- id: t4_P2E_S1_C1_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S1_C1.2
+  sistema:
+    modo: vazao
+- id: t4_P2E_S1_C2_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S1_C2.1
+  sistema:
+    modo: vazao
+- id: t4_P2E_S1_C2_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S1_C2.2
+  sistema:
+    modo: vazao
+- id: t4_P2E_S1_C3_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S1_C3.1
+  sistema:
+    modo: vazao
+- id: t4_P2E_S1_C3_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S1_C3.2
+  sistema:
+    modo: vazao
+- id: t4_P2E_S2_C1_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S2_C1.1
+  sistema:
+    modo: vazao
+- id: t4_P2E_S2_C1_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S2_C1.2
+  sistema:
+    modo: vazao
+- id: t4_P2E_S2_C2_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S2_C2.1
+  sistema:
+    modo: vazao
+- id: t4_P2E_S2_C2_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S2_C2.2
+  sistema:
+    modo: vazao
+- id: t4_P2E_S2_C3_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S2_C3.1
+  sistema:
+    modo: vazao
+- id: t4_P2E_S2_C3_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S2_C3.2
+  sistema:
+    modo: vazao
+- id: t4_P2E_S3_C1_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S3_C1.1
+  sistema:
+    modo: vazao
+- id: t4_P2E_S3_C1_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S3_C1.2
+  sistema:
+    modo: vazao
+- id: t4_P2E_S3_C2_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S3_C2.1
+  sistema:
+    modo: vazao
+- id: t4_P2E_S3_C2_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S3_C2.2
+  sistema:
+    modo: vazao
+- id: t4_P2E_S3_C3_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S3_C3.1
+  sistema:
+    modo: vazao
+- id: t4_P2E_S3_C3_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S3_C3.2
+  sistema:
+    modo: vazao
+- id: t4_P2E_S4_C1_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S4_C1.1
+  sistema:
+    modo: vazao
+- id: t4_P2E_S4_C1_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S4_C1.2
+  sistema:
+    modo: vazao
+- id: t4_P2E_S4_C2_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S4_C2.1
+  sistema:
+    modo: vazao
+- id: t4_P2E_S4_C2_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S4_C2.2
+  sistema:
+    modo: vazao
+- id: t4_P2E_S4_C3_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S4_C3.1
+  sistema:
+    modo: vazao
+- id: t4_P2E_S4_C3_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2E_S4_C3.2
+  sistema:
+    modo: vazao
+- id: t4_P2L_S1_C1_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S1_C1.1
+  sistema:
+    modo: vazao
+- id: t4_P2L_S1_C1_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S1_C1.2
+  sistema:
+    modo: vazao
+- id: t4_P2L_S1_C2_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S1_C2.1
+  sistema:
+    modo: vazao
+- id: t4_P2L_S1_C2_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S1_C2.2
+  sistema:
+    modo: vazao
+- id: t4_P2L_S1_C3_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S1_C3.1
+  sistema:
+    modo: vazao
+- id: t4_P2L_S1_C3_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S1_C3.2
+  sistema:
+    modo: vazao
+- id: t4_P2L_S2_C1_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S2_C1.1
+  sistema:
+    modo: vazao
+- id: t4_P2L_S2_C1_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S2_C1.2
+  sistema:
+    modo: vazao
+- id: t4_P2L_S2_C2_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S2_C2.1
+  sistema:
+    modo: vazao
+- id: t4_P2L_S2_C2_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S2_C2.2
+  sistema:
+    modo: vazao
+- id: t4_P2L_S2_C3_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S2_C3.1
+  sistema:
+    modo: vazao
+- id: t4_P2L_S2_C3_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S2_C3.2
+  sistema:
+    modo: vazao
+- id: t4_P2L_S3_C1_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S3_C1.1
+  sistema:
+    modo: vazao
+- id: t4_P2L_S3_C1_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S3_C1.2
+  sistema:
+    modo: vazao
+- id: t4_P2L_S3_C2_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S3_C2.1
+  sistema:
+    modo: vazao
+- id: t4_P2L_S3_C2_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S3_C2.2
+  sistema:
+    modo: vazao
+- id: t4_P2L_S3_C3_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S3_C3.1
+  sistema:
+    modo: vazao
+- id: t4_P2L_S3_C3_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S3_C3.2
+  sistema:
+    modo: vazao
+- id: t4_P2L_S4_C1_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S4_C1.1
+  sistema:
+    modo: vazao
+- id: t4_P2L_S4_C1_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S4_C1.2
+  sistema:
+    modo: vazao
+- id: t4_P2L_S4_C2_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S4_C2.1
+  sistema:
+    modo: vazao
+- id: t4_P2L_S4_C2_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S4_C2.2
+  sistema:
+    modo: vazao
+- id: t4_P2L_S4_C3_1
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S4_C3.1
+  sistema:
+    modo: vazao
+- id: t4_P2L_S4_C3_2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P2L_S4_C3.2
+  sistema:
+    modo: vazao

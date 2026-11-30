@@ -1,0 +1,19 @@
+# T5 (D47): T2b com 30 repetições por modo. python -m frpi.bench.e1 --config configs/t5_repeticao.yaml --saida results/T5_<data>
+protocolo: {exp_id: T5, repeticoes: 30, semente: 20261130, W: 29, duracao_s: 70, T0_c: 63.0, espera_max_s: 300, spinning: 1, cooler: ativo}
+configuracoes:
+  - id: sistema_resposta
+    modelo: sistema
+    extrator: mbf
+    otimizacoes: O1+O2
+    galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+    seq: P1E_S2_C1
+    n_quadros: 1200
+    sistema: {modo: resposta}
+  - id: sistema_vazao
+    modelo: sistema
+    extrator: mbf
+    otimizacoes: O1+O2+O3
+    galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+    seq: P1E_S2_C1
+    n_quadros: 1200
+    sistema: {modo: vazao}
