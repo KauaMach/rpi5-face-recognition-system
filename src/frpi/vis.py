@@ -62,6 +62,7 @@ def _rotulo(img, texto, x, y, cor):
     fonte, esc, esp = cv2.FONT_HERSHEY_SIMPLEX, 0.5, 1
     (tw, th), base = cv2.getTextSize(texto, fonte, esc, esp)
     y0 = max(th + 4, int(y))
+    x = max(0, min(int(x), img.shape[1] - tw - 5))  # o rótulo inteiro fica dentro do quadro
     cv2.rectangle(img, (int(x), y0 - th - 4), (int(x) + tw + 4, y0 + base - 2), cor, -1)
     cv2.putText(img, texto, (int(x) + 2, y0 - 2), fonte, esc, BRANCO, esp, cv2.LINE_AA)
 
@@ -84,7 +85,7 @@ def desenhar(img: np.ndarray, q: int, caixas: dict, dec: dict, borrar: str = "to
         d = decisao_em(dec, tid, q)
         cor = CINZA if d is None else (VERMELHO if d[0] == "desconhecido" else VERDE)
         cv2.rectangle(out, (int(x1), int(y1)), (int(x2), int(y2)), cor, 2)
-        texto = f"T{tid}: aguardando" if d is None else f"T{tid}: {nome_exibicao(d[0])} ({d[1]:.2f})"
+        texto = f"#{tid}: aguardando" if d is None else f"#{tid}: {nome_exibicao(d[0])} ({d[1]:.2f})".replace(".", ",")
         _rotulo(out, texto, x1, y1 - 2, cor)
     if painel:
         _rotulo(out, painel, 6, 22, PRETO)

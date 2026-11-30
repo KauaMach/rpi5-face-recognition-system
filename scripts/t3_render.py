@@ -5,8 +5,8 @@ Uso (notebook): python scripts/t3_render.py --t3 results/T3_<data> --saida ~/tcc
 Lê o registro (`registro/<run>/eventos.csv` e `caixas.csv`), os tempos por quadro (`brutos/<run>.csv.gz`) e o FPS da
 passada (manifesto); carrega os mesmos quadros da sequência (`video.carregar_trecho`, mesma ordem) e grava:
 - `demo.mp4`: o trecho com mais decisões (janela de `--segundos`), com a sobreposição;
-- `quadro_conhecido.png`, `quadro_desconhecido.png`, `quadro_troca.png`: um quadro de cada caso;
-- `quadros_demo.png`: os três lado a lado (para o texto e os slides).
+- `quadro_antes_troca.png`, `quadro_depois_troca.png` e `quadro_desconhecido.png` (sem troca: `quadro_conhecido.png`);
+- `quadros_demo.png`: os quadros lado a lado (para o texto e os slides).
 Vídeo e quadros ficam fora do repositório (têm rostos); o padrão borra todos os rostos.
 """
 import argparse
@@ -46,23 +46,25 @@ def main():
     soma = np.convolve(marcas, np.ones(n_jan), mode="valid") if len(quadros) > n_jan else np.array([marcas.sum()])
     ini = int(np.argmax(soma))
     fim = min(len(quadros), ini + n_jan)
-    # quadros de exemplo: conhecido, desconhecido e uma troca (ou reconferência)
-    ev = {"conhecido": None, "desconhecido": None, "troca": None}
+    # quadros de exemplo: uma troca (antes e depois: a decisão é revista enquanto o rosto cresce) e um desconhecido;
+    # sem troca, um conhecido no lugar do par
+    ev = {"antes_troca": None, "depois_troca": None, "conhecido": None, "desconhecido": None}
     for tid, v in dec.items():
         for k, (q, ident, _) in enumerate(v):
             if ident != "desconhecido" and ev["conhecido"] is None and k >= 1:
                 ev["conhecido"] = q + 3
             if ident == "desconhecido" and ev["desconhecido"] is None and len(v) >= 2 and all(x[1] == "desconhecido" for x in v):
                 ev["desconhecido"] = q + 3
-            if k >= 1 and ident != v[k - 1][1] and ev["troca"] is None:
-                ev["troca"] = q + 1
-    pngs = {q: saida / f"quadro_{nome}.png" for nome, q in ev.items() if q is not None and q < len(quadros)}
+            if k >= 1 and ident != v[k - 1][1] and ev["antes_troca"] is None:
+                ev["antes_troca"], ev["depois_troca"] = q - 1, q + 1
+    ordem = ("antes_troca", "depois_troca", "desconhecido") if ev["antes_troca"] is not None else ("conhecido", "desconhecido")
+    pngs = {ev[k]: saida / f"quadro_{k}.png" for k in ordem if ev[k] is not None and ev[k] < len(quadros)}
     n = vis.renderizar(((q, quadros[q]) for q in range(ini, fim)), caixas, dec, saida / "demo.mp4", fps_video=30.0,
                        borrar=a.borrar, tempos=tempos, fps_medido=fps_medido)
     for q, arq in pngs.items():
         img = vis.desenhar(quadros[q], q, caixas, dec, a.borrar, None)
         cv2.imwrite(str(arq), img)
-    imgs = [cv2.imread(str(saida / f"quadro_{k}.png")) for k in ("conhecido", "desconhecido", "troca") if (saida / f"quadro_{k}.png").exists()]
+    imgs = [cv2.imread(str(saida / f"quadro_{k}.png")) for k in ordem if (saida / f"quadro_{k}.png").exists()]
     if imgs:
         cv2.imwrite(str(saida / "quadros_demo.png"), np.hstack(imgs))
     print(f"demo.mp4: {n} quadros ({ini}–{fim}); exemplos: {ev}; FPS da passada no Pi: {fps_medido:.1f}")
