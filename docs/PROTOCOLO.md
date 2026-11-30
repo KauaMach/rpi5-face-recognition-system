@@ -77,3 +77,17 @@ Nenhuma execução sai da análise sem registro. Medianas de execução a mais d
 | Recomendação | Entre as configurações do E5 com O1+O2+O3, a de menor J/pessoa estimado cujo FNIR a FPIR de 1% (E3, N = 10³) fique a até 1 p.p. do melhor; empate decidido pelo maior FPS |
 
 Resultado contrário também é resultado ("não sustentada"); sem dado suficiente, "inconclusiva", com o motivo.
+
+## 8. Testes do sistema (T0–T3), fixados antes de rodar (D41–D43)
+
+O sistema usa a configuração já recomendada: SCRFD-500M INT8 no NCNN (entrada 480×384), MBF FP32 no ONNX Runtime, rastreamento com extração no nascimento da trilha e a cada K = 15 quadros, busca exaustiva por cosseno e τ = 0,381786. τ e K não são ajustados nos testes. Sessão S1 do ChokePoint: só cadastro; S2, S3 e S4 (câmeras C1, C2 e C3): só teste.
+
+| Teste | Onde | O que mede | Critério |
+| --- | --- | --- | --- |
+| T0 regressão | notebook | o código refatorado reproduz os `trilhas_*.csv` de `results/E4acc_20261129/` | igualdade exata |
+| T1 cadastro | Pi, 5 repetições, sequencial, 4 threads, T₀ = 63 °C | tempo por imagem e por pessoa (p50, p95, por etapa), falhas de detecção, cadastros com a pessoa errada (conferidos depois pelos olhos anotados), tempo para montar a galeria (12 pessoas do ChokePoint + 1.000 do CelebA, 5 imagens cada), tamanho do arquivo, RSS, cosseno com a galeria de referência | descritivo |
+| T2a reconhecimento | notebook | por trilha: FNIR, FPIR e trocas de identidade (IC exato de Clopper–Pearson), por câmera e por passagem; quadros até a primeira decisão e até a decisão final | descritivo; erros são resultado |
+| T2b tempo e energia | Pi, 5 repetições de 70 s, W = 29, T₀ = 63 °C | FPS, p50 e p95 por quadro e energia estimada nos modos "resposta" (O1+O2) e "vazão" (O1+O2+O3, 3:1) | a até 5% do E5 |
+| T3 demonstração | Pi (registro) + notebook (desenho) | uma passada do modo "vazão" em P1E_S3_C1 com caixas, trilhas, decisões e tempos | material publicado com rostos borrados; vídeo fora do Git |
+
+Descarte: o mesmo da seção 4.
