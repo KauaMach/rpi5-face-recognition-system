@@ -84,7 +84,7 @@ def analisar(d: Path, run: str, conhecidas: set, gt_dir: Path):
     passo = int(cfg.get("passo", 1))
     nums = nums[::passo]
     sx, sy = 640 / 800.0, 480 / 600.0
-    cena, sessao, camera = seq[:3], seq[4:6], seq[7:]
+    cena, sessao, camera = seq[:3], seq[4:6], seq[7:9]  # câmera C1–C3 (sem a parte .1/.2 do portal 2)
     votos = defaultdict(Counter)
     quadro_pessoa = {}  # (q, tid) -> pessoa
     larg = defaultdict(list)
@@ -248,7 +248,8 @@ def main():
         print(md(rp))
     cam = pd.DataFrame([resumo(tr[(tr["cena"] == c) & (tr["camera"] == k)], qd[(qd["cena"] == c) & qd["seq"].str.contains(f"_{k}")],
                                pq[(pq["cena"] == c) & pq["seq"].str.contains(f"_{k}")], {"cena": c, "camera": k})
-                        for c in sorted(tr["cena"].unique()) for k in sorted(tr["camera"].str[:2].unique())])
+                        for c in sorted(tr["cena"].unique()) for k in sorted(tr["camera"].unique())
+                        if len(tr[(tr["cena"] == c) & (tr["camera"] == k)])])
     cam.to_csv(a.saida / "resumo_camera.csv", index=False)
     kq = qd[qd["conhecida"] == True].copy()  # noqa: E712
     tam = []
