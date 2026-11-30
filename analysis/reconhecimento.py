@@ -173,10 +173,47 @@ def md(df: pd.DataFrame) -> str:
                      ["| " + " | ".join(f"{x:.4g}" if isinstance(x, float) else str(x) for x in r) + " |" for r in df.itertuples(index=False)])
 
 
+NOMES_CENA = {"P1E": "porta 1, entrada", "P1L": "porta 1, saída", "P2E": "porta 2, entrada", "P2L": "porta 2, saída"}
+
+
+def figuras(tr: pd.DataFrame, tam: pd.DataFrame, saida: Path):
+    """tempo_identificar (distribuição acumulada do tempo até o nome certo, por cena) e por_tamanho (estado dos quadros
+    de pessoas cadastradas por largura do rosto). Sem título (a legenda fica no texto)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 9, "axes.grid": True, "grid.color": "#d9d9d9", "axes.spines.top": False,
+                         "axes.spines.right": False, "legend.frameon": False, "font.family": "DejaVu Sans"})
+    pal, estilos = ["#257de0", "#f47230", "#00b894", "#f2a600"], ["-", "--", "-.", ":"]
+    saida.mkdir(parents=True, exist_ok=True)
+    fig, ax = plt.subplots(figsize=(4.6, 2.9))
+    for k, c in enumerate(sorted(tr["cena"].unique())):
+        t = np.sort(pd.to_numeric(tr[(tr["cena"] == c) & (tr["tipo"] == "correto")]["t_ate_nome_ms"], errors="coerce").dropna().values)
+        if len(t):
+            ax.step(t, np.arange(1, len(t) + 1) / len(t), where="post", color=pal[k % 4], ls=estilos[k % 4], lw=1.4,
+                    label=f"{NOMES_CENA.get(c, c)} ({len(t)})")
+    ax.set_xlabel("tempo até o nome certo (ms, câmera a 30 quadros/s)"); ax.set_ylabel("fração das pessoas")
+    ax.set_xlim(left=0); ax.set_ylim(0, 1.02); ax.legend(fontsize=7.5, loc="lower right")
+    fig.tight_layout(); fig.savefig(saida / "tempo_identificar.pdf"); fig.savefig(saida / "tempo_identificar.png", dpi=200); plt.close(fig)
+    fig, ax = plt.subplots(figsize=(4.6, 2.9))
+    x = np.arange(len(tam)); base = np.zeros(len(tam))
+    for col, rot, cor, hach in (("nome_certo", "nome certo", "#257de0", ""), ("desconhecido", "\"desconhecido\"", "#bdbdbd", "//"),
+                                ("nome_errado", "nome errado", "#f47230", "xx")):
+        val = tam[col].fillna(0).values * 100
+        ax.bar(x, val, 0.6, bottom=base, color=cor, hatch=hach, edgecolor="white", label=rot); base += val
+    for i, n in enumerate(tam["quadros"]):
+        ax.text(i, 101, f"{n:,}".replace(",", "."), ha="center", va="bottom", fontsize=7)
+    ax.set_xticks(x); ax.set_xticklabels(tam["faixa"]); ax.set_xlabel("largura do rosto no quadro de 640×480")
+    ax.set_ylabel("% dos quadros"); ax.set_ylim(0, 112); ax.legend(fontsize=7.5, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.0))
+    ax.grid(axis="x", visible=False)
+    fig.tight_layout(); fig.savefig(saida / "por_tamanho.pdf"); fig.savefig(saida / "por_tamanho.png", dpi=200); plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("pastas", nargs="+", type=Path)
     ap.add_argument("--saida", type=Path, default=Path("analysis/tables_sistema/reconhecimento"))
+    ap.add_argument("--figuras", type=Path, help="pasta das figuras (ex.: analysis/figures_sistema)")
     a = ap.parse_args()
     a.saida.mkdir(parents=True, exist_ok=True)
     conhecidas = set(json.loads((RAIZ_REPO / "configs" / "splits" / "chokepoint.json").read_text())["conhecidas"])
@@ -208,6 +245,8 @@ def main():
                     "desconhecido": (g["estado"] == "desconhecido").mean() if len(g) else np.nan})
     tam = pd.DataFrame(tam)
     tam.to_csv(a.saida / "por_tamanho.csv", index=False)
+    if a.figuras:
+        figuras(tr, tam, a.figuras)
     # passagens: pessoa × cena × sessão (as câmeras filmam a mesma passagem)
     pas = []
     for (c, s, p), g in tr[tr["pessoa"] != ""].groupby(["cena", "sessao", "pessoa"]):
