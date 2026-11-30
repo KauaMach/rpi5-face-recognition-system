@@ -1,0 +1,2 @@
+run_id,config,inicio_utc,fim_utc,temp_inicio_c,throttled_antes,throttled_depois,valida,motivo
+demo_vazao_r01,demo_vazao,2026-11-30T17:40:30.416+00:00,2026-11-30T17:41:38.102+00:00,58.95,0x0,0x0,True,

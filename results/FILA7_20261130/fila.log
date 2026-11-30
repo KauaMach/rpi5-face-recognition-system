@@ -1,0 +1,13 @@
+inicio 2026-11-30T16:51:35Z commit 830892539f2c29b583d1f47b07dcaa6ad59493c0 frpi=/home/pi/tcc/sistema/src/frpi/__init__.py
+................................................................         [100%]
+=============================== warnings summary ===============================
+tests/unit/test_sistema.py::test_paridade_resposta_vazao
+  /usr/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=2812) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+64 passed, 1 warning in 7.65s
+testes: ok 2026-11-30T16:51:43Z
+T1: ok 2026-11-30T17:26:57Z
+T2b: ok 2026-11-30T17:40:30Z
+T3: ok 2026-11-30T17:41:38Z

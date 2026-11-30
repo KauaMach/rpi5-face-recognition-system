@@ -1,0 +1,10 @@
+# T3 (D42): uma passada do modo "vazão" em P1E_S3_C1 com registro, para a demonstração. python -m frpi.bench.e1 --config configs/t3_demo.yaml --saida results/T3_<data>
+protocolo: {exp_id: T3, repeticoes: 1, semente: 20261130, W: 0, T0_c: 63.0, espera_max_s: 300, spinning: 1, cooler: ativo}
+configuracoes:
+  - id: demo_vazao
+    modelo: demo
+    extrator: mbf
+    otimizacoes: O1+O2+O3
+    galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+    seq: P1E_S3_C1
+    sistema: {modo: vazao}

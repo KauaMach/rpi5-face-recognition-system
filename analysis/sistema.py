@@ -26,6 +26,15 @@ from frpi.config import RAIZ_REPO, caminhos
 from frpi.io.chokepoint import ler_groundtruth
 
 
+def md(df: pd.DataFrame, index: bool = True) -> str:
+    """Tabela em Markdown sem dependência extra."""
+    t = df.reset_index() if index else df
+    cab = [str(c) for c in t.columns]
+    linhas = ["| " + " | ".join(cab) + " |", "|" + "---|" * len(cab)]
+    linhas += ["| " + " | ".join(str(x) for x in r) + " |" for r in t.itertuples(index=False)]
+    return "\n".join(linhas)
+
+
 def validas(d: Path) -> set:
     ex = pd.read_csv(d / "execucoes.csv")
     return set(ex.loc[ex["valida"].astype(str) == "True", "run_id"])
@@ -89,8 +98,8 @@ def t1(d: Path, saida: Path, gal_sis: Path | None, gal_ref: Path | None) -> list
         resumo["identidades_so_no_sistema"] = len(set(zs["ids"].tolist()) - set(rs))
     tempos.to_csv(saida / "t1_tempos.csv", index=False)
     pd.DataFrame([resumo]).to_csv(saida / "t1_resumo.csv", index=False)
-    return ["## T1 — cadastro (tempos: mediana das execuções)\n", tempos.round(2).to_markdown(index=False), "",
-            pd.DataFrame([resumo]).T.rename(columns={0: "valor"}).to_markdown(), ""]
+    return ["## T1 — cadastro (tempos: mediana das execuções)\n", md(tempos.round(2), index=False), "",
+            md(pd.DataFrame([resumo]).T.rename(columns={0: "valor"})), ""]
 
 
 def t2a(d: Path, saida: Path) -> list[str]:
@@ -98,8 +107,8 @@ def t2a(d: Path, saida: Path) -> list[str]:
     pas = pd.read_csv(d / "resumo_passagem.csv")
     cam.to_csv(saida / "t2a_camera.csv", index=False)
     pas.to_csv(saida / "t2a_passagem.csv", index=False)
-    return ["## T2a — reconhecimento por trilha (por câmera)\n", cam.to_markdown(index=False), "",
-            "## T2a — por passagem (pessoa × sessão)\n", pas.to_markdown(index=False), ""]
+    return ["## T2a — reconhecimento por trilha (por câmera)\n", md(cam, index=False), "",
+            "## T2a — por passagem (pessoa × sessão)\n", md(pas, index=False), ""]
 
 
 def t2b(d: Path, saida: Path) -> list[str]:
@@ -119,7 +128,7 @@ def t2b(d: Path, saida: Path) -> list[str]:
                        "dentro_de_5pct": abs(r.fps / ref["fps"] - 1) <= 0.05 and abs(r.p95_quadro_ms / ref["p95_quadro_ms"] - 1) <= 0.05})
     c = pd.DataFrame(linhas)
     c.to_csv(saida / "t2b_vs_e5.csv", index=False)
-    return ["## T2b — sistema × E5 (MBF; mediana de 5 execuções; energia estimada pelo PMIC)\n", c.round(2).to_markdown(index=False), ""]
+    return ["## T2b — sistema × E5 (MBF; mediana de 5 execuções; energia estimada pelo PMIC)\n", md(c.round(2), index=False), ""]
 
 
 def main():

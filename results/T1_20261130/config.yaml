@@ -1,0 +1,7 @@
+# T1 (D42): cadastro pelo sistema no Pi. python -m frpi.bench.e1 --config configs/t1_cadastro.yaml --saida results/T1_<data>
+protocolo: {exp_id: T1, repeticoes: 5, semente: 20261130, W: 29, T0_c: 63.0, espera_max_s: 300, spinning: 1, cooler: ativo}
+configuracoes:
+  - id: cadastro
+    modelo: cadastro
+    galeria_destino: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+    sistema: {modo: resposta}

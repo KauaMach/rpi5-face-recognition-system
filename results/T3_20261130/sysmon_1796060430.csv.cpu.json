@@ -1,0 +1,7 @@
+{
+  "parede_s": 68.0,
+  "cpu_proprio_s": 0.3013,
+  "cpu_filhos_s": 0.2118,
+  "cpu_total_s": 0.513,
+  "pct_de_um_nucleo": 0.754
+}

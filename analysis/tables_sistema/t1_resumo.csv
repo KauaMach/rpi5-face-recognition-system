@@ -1,0 +1,2 @@
+execucoes_validas,identidades,cadastradas,imagens,falhas_deteccao,ck_imagens_avaliadas,ck_pessoa_errada,t_galeria_s_mediana,t_galeria_s_min,t_galeria_s_max,t_leitura_s_mediana,tamanho_galeria_kb,rss_pico_mb,cos_ref_chokepoint_mediana,cos_ref_chokepoint_min,cos_ref_celeba_mediana,cos_ref_celeba_min,identidades_so_no_sistema
+5,1012,1012,5060,5,60,0,418.493999461,414.361359937,419.788137508,1.914838401,2076.654296875,239.3125,0.9840522408485413,0.9612954258918762,0.9841261804103851,0.7655962705612183,2

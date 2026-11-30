@@ -1,0 +1,11 @@
+run_id,config,inicio_utc,fim_utc,temp_inicio_c,throttled_antes,throttled_depois,valida,motivo
+sistema_vazao_r03,sistema_vazao,2026-11-30T17:26:57.708+00:00,2026-11-30T17:28:19.481+00:00,61.70,0x0,0x0,True,
+sistema_resposta_r05,sistema_resposta,2026-11-30T17:28:21.483+00:00,2026-11-30T17:29:41.376+00:00,61.15,0x0,0x0,True,
+sistema_resposta_r04,sistema_resposta,2026-11-30T17:29:43.378+00:00,2026-11-30T17:31:03.300+00:00,57.30,0x0,0x0,True,
+sistema_resposta_r02,sistema_resposta,2026-11-30T17:31:03.301+00:00,2026-11-30T17:32:23.206+00:00,62.80,0x0,0x0,True,
+sistema_vazao_r04,sistema_vazao,2026-11-30T17:32:23.207+00:00,2026-11-30T17:33:43.127+00:00,62.80,0x0,0x0,True,
+sistema_vazao_r02,sistema_vazao,2026-11-30T17:33:45.128+00:00,2026-11-30T17:35:05.043+00:00,58.95,0x0,0x0,True,
+sistema_vazao_r05,sistema_vazao,2026-11-30T17:35:05.044+00:00,2026-11-30T17:36:24.964+00:00,62.80,0x0,0x0,True,
+sistema_vazao_r01,sistema_vazao,2026-11-30T17:36:26.965+00:00,2026-11-30T17:37:46.885+00:00,58.40,0x0,0x0,True,
+sistema_resposta_r01,sistema_resposta,2026-11-30T17:37:48.886+00:00,2026-11-30T17:39:08.805+00:00,59.50,0x0,0x0,True,
+sistema_resposta_r03,sistema_resposta,2026-11-30T17:39:08.806+00:00,2026-11-30T17:40:28.715+00:00,62.25,0x0,0x0,True,
