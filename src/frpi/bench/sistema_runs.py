@@ -137,6 +137,8 @@ def _executar_trecho(cfg: dict, prot: dict, run_id: str, rep: int, saida: Path, 
                            condicoes={"cooler": prot.get("cooler", "ativo")}, medicao=prot.get("medicao", True))
     ck = C["dados"] / "chokepoint" / "ex"
     quadros, gts, nums = video.carregar_trecho(ck, cfg["seq"], cfg.get("n_quadros"))
+    passo, ritmo = int(cfg.get("passo", 1)), float(cfg.get("ritmo_hz", 0.0))
+    quadros, gts, nums = video.subamostrar(quadros, gts, nums, passo)
     s = Sistema(sc).carregar(gal_arq)
     paralelo = sc.modo == "vazao"
     nd = sc.nucleos_det
@@ -162,7 +164,8 @@ def _executar_trecho(cfg: dict, prot: dict, run_id: str, rep: int, saida: Path, 
     if demo:
         r = s.executar(quadros, nums=nums, gts=gts, cria_escritor=_Esc)
     else:
-        r = s.executar(quadros, nums=nums, gts=gts, W=int(prot["W"]), duracao_s=float(prot.get("duracao_s", 70)), cria_escritor=_Esc)
+        r = s.executar(quadros, nums=nums, gts=gts, W=int(prot["W"]), duracao_s=float(prot.get("duracao_s", 70)), cria_escritor=_Esc,
+                       ritmo_hz=ritmo)
     conhecidas = set(json.loads((RAIZ_REPO / "configs" / "splits" / "chokepoint.json").read_text())["conhecidas"])
     linhas = video.avaliar_trilhas(r["gt_trilha"], r["decisao"], r["ids"], conhecidas)
     (saida / "trilhas").mkdir(exist_ok=True)
@@ -175,6 +178,7 @@ def _executar_trecho(cfg: dict, prot: dict, run_id: str, rep: int, saida: Path, 
                          "extracoes_medidas": r["extracoes_medidas"], "rostos_medidos": r["rostos_medidos"],
                          "trilhas_com_decisao": r["trilhas_com_decisao"], "voltas": r["voltas"],
                          "duracao_medida_s": r["duracao_medida_s"], "galeria": str(gal_arq), "tau": sc.tau, "modo": sc.modo,
+                         "passo": passo, "ritmo_hz": ritmo,
                          "eventos": len(r["eventos"]), "nums": [int(nums[0]), int(nums[-1])] if demo else None}
     manifest.gravar(man, saida / "manifest")
 

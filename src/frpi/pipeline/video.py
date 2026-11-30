@@ -44,6 +44,19 @@ def carregar_trecho(raiz, seq: str, n_max: int | None = None, tam=TAM):
     return quadros, gts, nums
 
 
+def subamostrar(quadros, gts, nums, passo: int):
+    """1 de cada `passo` quadros (câmera mais lenta). Renumera para que só as lacunas reais da sequência (maiores que
+    `passo` na numeração original) continuem abrindo segmento novo no rastreador."""
+    if passo <= 1:
+        return quadros, gts, nums
+    q, g, n0 = quadros[::passo], (gts[::passo] if gts is not None else None), list(nums[::passo])
+    novos, k = [], 0
+    for j, x in enumerate(n0):
+        k = k + (1 if j == 0 or x - n0[j - 1] <= passo else 2)
+        novos.append(k)
+    return q, g, novos
+
+
 def segmentos(nums: list[int]) -> list[int]:
     """Índices (na lista) onde começa um segmento novo: lacuna na numeração dos quadros (F2-T3)."""
     return [0] + [i for i in range(1, len(nums)) if nums[i] - nums[i - 1] > 1]
@@ -170,14 +183,16 @@ def _processo_extracao(fila_in, fila_out, cria_decisor, nucleos, cria_escritor):
 
 def rodar(cria_detector, cria_decisor, cria_escritor, quadros, gts, nums, duracao_s: float, W: int, K: int,
           paralelo: bool = False, nucleos_det=None, nucleos_ext=None, max_quadros: int | None = None,
-          registrar: bool = False):
+          registrar: bool = False, ritmo_hz: float = 0.0):
     """Roda o pipeline sobre o trecho em laço: W quadros de aquecimento, depois mede até `duracao_s` (ou `max_quadros`).
 
     `cria_escritor()` devolve um objeto com `linha(it, tempos_ns)` e `fechar()`; no O3 ele é criado no processo de
     extração. O rastreador recomeça em cada segmento do trecho (lacuna na numeração) e em cada volta do laço.
     Devolve contagens do período medido, o groundtruth das trilhas da 1ª volta e as decisões por (volta, trilha).
     `gts=None`: sem anotações (uso do sistema). `registrar=True`: devolve também `caixas` (por quadro) e `historico`
-    (todas as decisões por trilha), sem mudar nenhuma decisão.
+    (todas as decisões por trilha), sem mudar nenhuma decisão. `ritmo_hz` > 0: no período medido, cada quadro só é
+    processado quando "chegaria" de uma câmera nesse ritmo (o sistema espera ocioso se estiver adiantado; nunca descarta
+    quadro); 0 = o mais rápido possível. Não muda nenhuma decisão.
     """
     if gts is None:
         gts = [None] * len(quadros)
@@ -206,6 +221,10 @@ def rodar(cria_detector, cria_decisor, cria_escritor, quadros, gts, nums, duraca
             lado.nova_volta()
         if not medindo and aquec >= W:
             medindo, t_med0 = True, time.perf_counter()
+        if medindo and ritmo_hz > 0:
+            espera = t_med0 + it / ritmo_hz - time.perf_counter()
+            if espera > 0:
+                time.sleep(espera)
         if medindo and ((max_quadros and it >= max_quadros) or (not max_quadros and time.perf_counter() - t_med0 >= duracao_s)):
             break
         t_ini = time.perf_counter_ns()

@@ -181,3 +181,19 @@ def test_registro_mostra_nome_cadastrado(tmp_path):
     _, dec = vis.ler_registro(tmp_path)
     nomes = {i for v in dec.values() for _, i, _ in v}
     assert "Ana Lima" in nomes and "ana" not in nomes
+
+
+def test_subamostrar_mantem_segmentos_reais():
+    from frpi.pipeline.video import segmentos, subamostrar
+    nums = list(range(0, 10)) + list(range(50, 60))  # duas passagens, com uma lacuna real
+    q, g, n = subamostrar(list(range(20)), [None] * 20, nums, 3)
+    assert q == list(range(0, 20, 3)) and len(n) == len(q)
+    assert len(segmentos(n)) == 2  # a lacuna real continua abrindo segmento; o passo não abre
+
+
+def test_ritmo_nao_muda_decisoes():
+    s = sistema(tau=0.5)
+    s.cadastrar("ana", [img(50)])
+    a = s.executar(_video(), modo="resposta")
+    b = s.executar(_video(), modo="resposta", ritmo_hz=500.0)
+    assert a["decisao"] == b["decisao"]

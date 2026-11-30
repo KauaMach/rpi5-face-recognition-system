@@ -56,10 +56,12 @@ def ler_run(d: Path, run: str):
     for v in dec.values():
         v.sort()
     lat = {}
-    with gzip.open(d / "brutos" / f"{run}.csv.gz", "rt", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            if r["etapa"] == "quadro":
-                lat[int(r["iter"])] = int(r["ns"]) / 1e6
+    arq = d / "brutos" / f"{run}.csv.gz"
+    if arq.exists():  # sem brutos (execução no notebook): tempo até o nome sem a latência do quadro
+        with gzip.open(arq, "rt", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["etapa"] == "quadro":
+                    lat[int(r["iter"])] = int(r["ns"]) / 1e6
     man = json.loads((d / "manifest" / f"{run}.json").read_text())
     return caixas, dec, lat, man
 
@@ -79,6 +81,8 @@ def analisar(d: Path, run: str, conhecidas: set, gt_dir: Path):
     seq = cfg["seq"]
     gt = ler_groundtruth(gt_dir / f"{seq}.xml")
     nums = sorted(gt)[: cfg.get("n_quadros")] if cfg.get("n_quadros") else sorted(gt)
+    passo = int(cfg.get("passo", 1))
+    nums = nums[::passo]
     sx, sy = 640 / 800.0, 480 / 600.0
     cena, sessao, camera = seq[:3], seq[4:6], seq[7:]
     votos = defaultdict(Counter)
@@ -110,11 +114,11 @@ def analisar(d: Path, run: str, conhecidas: set, gt_dir: Path):
         else:
             tipo = "rejeitado" if final in ("desconhecido", "sem_decisao") else "falso_positivo"
         q1 = next((q for q, i in v if conh and i == f"ck_{pessoa}"), None)
-        t_ms = (q1 - q0) * 1000 / FPS_CAMERA + lat.get(q1, float("nan")) if q1 is not None else float("nan")
-        trilhas.append({"run": run, "seq": seq, "cena": cena, "sessao": sessao, "camera": camera, "trilha": tid, "pessoa": pessoa,
+        t_ms = (q1 - q0) * passo * 1000 / FPS_CAMERA + lat.get(q1, 0.0) if q1 is not None else float("nan")
+        trilhas.append({"run": run, "passo": passo, "seq": seq, "cena": cena, "sessao": sessao, "camera": camera, "trilha": tid, "pessoa": pessoa,
                         "conhecida": conh, "decisao_final": final, "tipo": tipo, "decisoes": len(v),
                         "trocas": sum(1 for a, b in zip(v, v[1:]) if a[1] != b[1]), "q_nasce": q0,
-                        "quadros_ate_nome": (q1 - q0) if q1 is not None else "", "t_ate_nome_ms": round(t_ms, 1) if q1 is not None else "",
+                        "quadros_ate_nome": (q1 - q0) * passo if q1 is not None else "", "t_ate_nome_ms": round(t_ms, 1) if q1 is not None else "",
                         "largura_mediana_px": round(float(np.median(larg[tid])), 1)})
     # por quadro
     quadros = []
@@ -127,17 +131,18 @@ def analisar(d: Path, run: str, conhecidas: set, gt_dir: Path):
             est = "nome_certo" if i == f"ck_{p}" else ("desconhecido" if i == "desconhecido" else "nome_errado")
         else:
             est = "rejeitado" if i == "desconhecido" else "aceito"
-        quadros.append({"seq": seq, "cena": cena, "quadro": q, "trilha": tid, "pessoa": p, "conhecida": conh, "largura_px": w, "estado": est})
+        quadros.append({"passo": passo, "seq": seq, "cena": cena, "quadro": q, "trilha": tid, "pessoa": p, "conhecida": conh, "largura_px": w, "estado": est})
     # rostos e pessoas por quadro
     por_quadro = []
     for q in range(len(nums)):
         itens = caixas.get(q, [])
         ident = sum(1 for tid, *_ in itens if (decisao_em(dec.get(tid, []), q) or "desconhecido") != "desconhecido")
-        por_quadro.append({"seq": seq, "cena": cena, "quadro": q, "rostos": len(itens), "identificados": ident})
+        por_quadro.append({"passo": passo, "seq": seq, "cena": cena, "quadro": q, "rostos": len(itens), "identificados": ident})
     obs = man["observacoes"]
-    exec_ = {"run": run, "seq": seq, "cena": cena, "camera": camera, "quadros": obs["quadros_medidos"],
-             "fps": obs["quadros_medidos"] / obs["duracao_medida_s"], "lat_p50_ms": float(np.median(list(lat.values()))),
-             "lat_p95_ms": float(np.percentile(list(lat.values()), 95)), "rss_mb": obs.get("rss_pico_mb")}
+    exec_ = {"run": run, "passo": passo, "seq": seq, "cena": cena, "camera": camera, "quadros": obs["quadros_medidos"],
+             "fps": obs["quadros_medidos"] / obs["duracao_medida_s"] if obs.get("duracao_medida_s") else float("nan"),
+             "lat_p50_ms": float(np.median(list(lat.values()))) if lat else float("nan"),
+             "lat_p95_ms": float(np.percentile(list(lat.values()), 95)) if lat else float("nan"), "rss_mb": obs.get("rss_pico_mb")}
     return trilhas, quadros, por_quadro, exec_
 
 
@@ -232,6 +237,15 @@ def main():
     linhas.append(resumo(tr, qd, pq, {"cena": "todas"}))
     res = pd.DataFrame(linhas)
     res.to_csv(a.saida / "resumo_cena.csv", index=False)
+    if tr["passo"].nunique() > 1:  # T7: uma linha por taxa (30/passo quadros/s), só nos vídeos presentes em todas
+        comuns = set.intersection(*[set(pq[pq["passo"] == k]["seq"]) for k in pq["passo"].unique()])
+        f = lambda df: df[df["seq"].isin(comuns)]  # noqa: E731
+        trc, qdc, pqc = f(tr), f(qd), f(pq)
+        rp = pd.DataFrame([{**resumo(trc[trc["passo"] == k], qdc[qdc["passo"] == k], pqc[pqc["passo"] == k], {"passo": k, "videos": len(comuns)}),
+                            "quadros_por_s": 30 / k, "quadros_processados": int((pqc["passo"] == k).sum())}
+                           for k in sorted(tr["passo"].unique())])
+        rp.to_csv(a.saida / "resumo_passo.csv", index=False)
+        print(md(rp))
     cam = pd.DataFrame([resumo(tr[(tr["cena"] == c) & (tr["camera"] == k)], qd[(qd["cena"] == c) & qd["seq"].str.contains(f"_{k}")],
                                pq[(pq["cena"] == c) & pq["seq"].str.contains(f"_{k}")], {"cena": c, "camera": k})
                         for c in sorted(tr["cena"].unique()) for k in sorted(tr["camera"].str[:2].unique())])

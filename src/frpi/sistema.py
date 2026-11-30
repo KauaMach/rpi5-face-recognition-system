@@ -212,12 +212,12 @@ class Sistema:
 
     # ---------- reconhecimento ----------
     def executar(self, quadros: list[np.ndarray], modo: str | None = None, *, nums=None, gts=None, W: int = 0,
-                 duracao_s: float = 0.0, max_quadros: int | None = None, cria_escritor=None) -> dict:
+                 duracao_s: float = 0.0, max_quadros: int | None = None, cria_escritor=None, ritmo_hz: float = 0.0) -> dict:
         """Roda o reconhecimento sobre `quadros` (BGR) e devolve decisões, eventos e caixas por quadro.
 
         Por padrão, uma passada (W = 0, todos os quadros). Com `duracao_s` > 0 e `max_quadros=None`, repete os quadros
         em laço até completar a janela (medição de tempo, como no E5). `gts` só serve à avaliação (T2a); o sistema não
-        usa anotações para decidir.
+        usa anotações para decidir. `ritmo_hz` > 0 processa no ritmo de uma câmera (ver `video.rodar`).
         """
         modo = modo or self.cfg.modo
         if modo not in MODOS:
@@ -241,7 +241,8 @@ class Sistema:
             max_quadros = len(quadros)
         r = video.rodar(cria_det, cria_dec, cria_escritor or _SemEscrita, quadros, gts, nums, duracao_s, W, self.cfg.K,
                         paralelo=paralelo, nucleos_det=list(range(nd)) if paralelo else None,
-                        nucleos_ext=list(range(nd, 4)) if paralelo else None, max_quadros=max_quadros, registrar=True)
+                        nucleos_ext=list(range(nd, 4)) if paralelo else None, max_quadros=max_quadros, registrar=True,
+                        ritmo_hz=ritmo_hz)
         r["eventos"] = eventos(r["caixas"], r["historico"], ids)
         r["ids"] = ids
         r["pessoas"] = {i: self._dados[i] for i in ids if i in self._dados}
