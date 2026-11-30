@@ -1,0 +1,16 @@
+# Configuração do sistema (a recomendada pela avaliação; D41). Ver src/frpi/sistema.py.
+detector: scrfd500m
+motor_det: ncnn
+prec_det: int8
+entrada: [480, 384]          # O1: quadro 640×480 reduzido a 480×360 e completado até 480×384
+entrada_cadastro: [640, 640]
+extrator: mbf
+motor_ext: ort
+prec_ext: fp32
+threads: 4
+K: 15                        # O2: extração no nascimento da trilha e a cada 15 quadros
+tau: 0.381786                # E3, N = 1.000, FPIR de 1%
+modo: resposta               # "resposta" (O1+O2) ou "vazao" (O1+O2+O3, processos separados)
+nucleos_det: 3               # O3: 3 núcleos para a detecção e 1 para a extração
+spinning: 1
+k_max: 5                     # imagens usadas no cadastro

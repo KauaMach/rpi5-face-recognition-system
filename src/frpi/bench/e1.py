@@ -156,6 +156,9 @@ def executar(cfg: dict, prot: dict, run_id: str, rep: int, saida: Path) -> None:
     """Uma execução (processo novo)."""
     if cfg["modelo"] == "video":
         return executar_video(cfg, prot, run_id, rep, saida)
+    if cfg["modelo"] in ("cadastro", "sistema", "demo"):  # testes do sistema (D42)
+        from frpi.bench import sistema_runs
+        return sistema_runs.executar(cfg, prot, run_id, rep, saida)
     from frpi import manifest
     from frpi.bench import fabrica
     thr = int(cfg["threads"])
