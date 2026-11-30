@@ -1,0 +1,136 @@
+{
+ "execucao": {
+  "run_id": "sistema_vazao_r26",
+  "exp_id": "T5",
+  "inicio_utc": "2026-11-30T20:57:49.697337+00:00",
+  "git_commit": "d1a64e65376f6671dbbcd51261acd6b4ba5c0144"
+ },
+ "sistema": {
+  "os_release": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.8\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+  "uname": "Linux raspberrypi 6.18.60+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 ",
+  "vcgencmd_version": "2026/10/30 20:55:54 \nCopyright (c) 2012 Broadcom\nversion 42d1b6a9 (release) (embedded)",
+  "bootloader": "2026/10/30 20:55:54\nversion 42d1b6a942a00e0814415cee30d97b90a1ae394b (release)\ntimestamp 1793393754\nupdate-time 1795921685\ncapabilities 0x0000007f",
+  "governador": [
+   "performance"
+  ],
+  "ram_kb": "8255680"
+ },
+ "software": {
+  "python": "3.13.5",
+  "pip_freeze": [
+   "annotated-types==0.8.0",
+   "anyio==4.16.0",
+   "certifi==2026.11.20",
+   "charset-normalizer==3.5.3",
+   "flatbuffers==25.12.19",
+   "# Editable install with no version control (frpi==0.1.0)",
+   "-e /home/pi/tcc/experimentos",
+   "grpcio==1.85.4",
+   "h11==0.16.0",
+   "h2==4.4.1",
+   "hpack==4.2.0",
+   "httpcore==1.0.9",
+   "httpx==0.29.0",
+   "hyperframe==6.1.0",
+   "idna==3.20",
+   "iniconfig==2.3.1",
+   "ncnn==1.0.20261020",
+   "numpy==2.5.5",
+   "onnxruntime==1.32.0",
+   "opencv-python-headless==5.1.0.95",
+   "packaging==26.4",
+   "pluggy==1.7.0",
+   "portalocker==4.4.2",
+   "protobuf==7.36.2",
+   "psutil==7.2.2",
+   "pydantic==2.14.4",
+   "pydantic_core==2.50.5",
+   "Pygments==2.21.0",
+   "pytest==9.2.0",
+   "PyYAML==6.0.4",
+   "qdrant-client==1.20.0",
+   "requests==2.34.2",
+   "tqdm==4.70.1",
+   "typing-inspection==0.4.5",
+   "typing_extensions==4.16.0",
+   "urllib3==2.8.0"
+  ],
+  "pip_freeze_sha256": "2d2ff20a5a134313edb16cf7ce77fe76ed02ff7bba2a5fa7ffbba5103548d580"
+ },
+ "dados_modelos": {
+  "modelos": {
+   "/home/pi/tcc-modelos/int8/scrfd500m_480x384_int8.param": {
+    "arquivo": "/home/pi/tcc-modelos/int8/scrfd500m_480x384_int8.param",
+    "sha256": "2379f3bfa062bfbb8924f6ef03d53893f0d329d2ef451d6329da12cf35bafda9",
+    "confere": true
+   },
+   "/home/pi/tcc-modelos/int8/scrfd500m_480x384_int8.bin": {
+    "arquivo": "/home/pi/tcc-modelos/int8/scrfd500m_480x384_int8.bin",
+    "sha256": "52e2c2ca646fe0ad74e6012cfcb24a87092cb727fd31cf38199708893455ec82",
+    "confere": true
+   },
+   "/home/pi/tcc-modelos/orig/buffalo_sc/w600k_mbf.onnx": {
+    "arquivo": "/home/pi/tcc-modelos/orig/buffalo_sc/w600k_mbf.onnx",
+    "sha256": "9cc6e4a75f0e2bf0b1aed94578f144d15175f357bdc05e815e5c4a02b319eb4f",
+    "confere": true
+   }
+  },
+  "splits": {
+   "/home/pi/tcc/sistema/configs/splits/chokepoint.json": "1208c3d024e98a831feba2b38513c3c1a76ec525b3feb95d9d4193d400c095b4"
+  }
+ },
+ "configuracao": {
+  "config": {
+   "id": "sistema_vazao",
+   "modelo": "sistema",
+   "extrator": "mbf",
+   "otimizacoes": "O1+O2+O3",
+   "galeria": "~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz",
+   "seq": "P1E_S2_C1",
+   "n_quadros": 1200,
+   "sistema": {
+    "modo": "vazao"
+   }
+  },
+  "protocolo": {
+   "exp_id": "T5",
+   "repeticoes": 30,
+   "semente": 20261130,
+   "W": 29,
+   "duracao_s": 70,
+   "T0_c": 63.0,
+   "espera_max_s": 300,
+   "spinning": 1,
+   "cooler": "ativo"
+  },
+  "rep": 26
+ },
+ "paralelismo": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": null,
+  "OMP_WAIT_POLICY": null
+ },
+ "condicoes_fisicas": {
+  "cooler": "ativo"
+ },
+ "estado_termico": {
+  "throttled": "throttled=0x0",
+  "temp": "temp=64.8'C"
+ },
+ "observacoes": {
+  "rss_pico_mb": 2295.96875,
+  "n_quadros_trecho": 1200,
+  "quadros_medidos": 3842,
+  "extracoes_medidas": 189,
+  "rostos_medidos": 2498,
+  "trilhas_com_decisao": 44,
+  "voltas": 4,
+  "duracao_medida_s": 70.0264211130002,
+  "galeria": "/home/pi/tcc-dados/galerias/sistema_mbf_ort_fp32.npz",
+  "tau": 0.381786,
+  "modo": "vazao",
+  "eventos": 277,
+  "nums": null
+ }
+}
