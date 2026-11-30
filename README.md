@@ -1,14 +1,32 @@
-# rpi5-face-recognition-benchmark
+# rpi5-face-recognition-system
 
-**Benchmark de identificação facial 1:N em conjunto aberto no Raspberry Pi 5** — tempo por etapa, acurácia, energia estimada e temperatura, comparando detectores, extratores, motores de inferência (ONNX Runtime e NCNN), precisões (FP32 e INT8) e três otimizações de *pipeline*.
+**Sistema de reconhecimento facial 1:N em conjunto aberto no Raspberry Pi 5**: cadastro, reconhecimento e rejeição de desconhecidos em vídeo, com registro de eventos, dois modos de execução e medição de tempo, energia estimada e temperatura.
 
-*English summary: an open-set 1:N face identification benchmark for the Raspberry Pi 5. It measures per-stage latency, open-set accuracy (FNIR at fixed FPIR), PMIC-estimated energy and temperature for YuNet/SCRFD-500M detectors, MBF/EdgeFace-XS extractors, ONNX Runtime/NCNN engines and FP32/INT8, plus three pipeline optimizations (reduced-resolution detection, tracking with periodic extraction, and detection/extraction on separate cores). Code, configs and raw results are included; datasets and models are not (see `data/README.md`).*
+*English summary: an open-set 1:N face recognition system for the Raspberry Pi 5 (CPU only). It enrolls people from up to five images, recognizes and rejects unknown people in video with IoU tracking and periodic re-identification, logs per-track events, and runs in a "response" mode (sequential) or a "throughput" mode (detection and extraction on separate cores). The repository also keeps the benchmark that chose its components (tag `tcc-v2-benchmark`).*
 
-Código do TCC II *Pipeline de Reconhecimento Facial Otimizado para o Raspberry Pi 5: Avaliação de Desempenho, Acurácia e Energia* (Ciência da Computação, UFPI). O texto do TCC é mantido fora deste repositório.
+Código do TCC II (Ciência da Computação, UFPI). O texto do TCC é mantido fora deste repositório. A energia é sempre **estimada pelo PMIC** da placa (não mede a corrente total de entrada) e serve para comparar configurações; as medições foram feitas com ambiente a cerca de 35 °C.
 
-> **Resultados preliminares.** Protocolo curto: 10 execuções por configuração no microbenchmark e 5 por nível no vídeo. A energia é **estimada pelo PMIC** da placa (não mede a corrente total de entrada) e serve para comparar configurações, não como consumo absoluto. Todas as medições foram feitas com ambiente a cerca de 35 °C.
+## O sistema
 
-## O que o projeto mede
+| Etapa | Escolha (avaliada no benchmark) |
+| --- | --- |
+| Detecção | SCRFD-500M INT8 no NCNN; 480×384 no reconhecimento (O1), 640×640 no cadastro |
+| Rastreamento | IoU guloso; extração no nascimento da trilha e a cada 15 quadros (O2) |
+| Extração | MBF FP32 no ONNX Runtime; *template* = média renormalizada de até 5 imagens |
+| Decisão | busca exaustiva por cosseno; τ = 0,381786 (FPIR de 1% com 1.000 identidades) |
+| Modos | `resposta` (sequencial) e `vazao` (detecção e extração em processos separados, 3:1; O3) |
+
+```bash
+python scripts/sistema.py cadastrar --galeria g.npz --id maria --imagens m1.jpg m2.jpg m3.jpg
+python scripts/sistema.py reconhecer --galeria g.npz --video entrada.mp4 --modo vazao --saida registro/
+python scripts/sistema.py demo --registro registro/ --video entrada.mp4 --saida demo.mp4 --borrar todos
+```
+
+A configuração fica em `configs/sistema.yaml`; o código em `src/frpi/sistema.py` (cadastro, galeria, execução e eventos) e `src/frpi/vis.py` (sobreposição desenhada depois, a partir do registro). Os testes do sistema (T0 a T3) e seus critérios estão em `docs/PROTOCOLO.md`, seção 8.
+
+## O benchmark que escolheu os componentes
+
+### O que o benchmark mede
 
 O *pipeline* tem cinco etapas, e cada uma é cronometrada em separado:
 

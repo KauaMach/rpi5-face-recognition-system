@@ -136,3 +136,19 @@ python scripts/e2_lfw.py --modelo mbf --motor ort --precisao fp32 --threads 4 --
 ```
 
 Compare com `results/E2piloto_20261129.csv` (mesmo script e mesma configuração). A acurácia precisa bater; os embeddings ORT FP32 são deterministas (I6).
+
+## 8. Testes do sistema (T0–T3; `docs/PROTOCOLO.md`, seção 8)
+
+```bash
+# notebook: regressão (o sistema reproduz as decisões publicadas do benchmark)
+python scripts/t0_regressao.py --saida results/T0_<data>
+# Pi: cadastro (T1), tempo e energia nos dois modos (T2b) e registro da demonstração (T3)
+scripts/sync_pi.sh            # envia para ~/tcc/sistema (PI_DESTINO muda o destino)
+# no Pi: setsid nohup bash scripts/fila7_pi.sh <data> > ~/fila7.out 2>&1 < /dev/null &
+# notebook: traga results/ e a galeria do sistema (~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz) do Pi, e então
+python scripts/t2_acuracia.py --galeria ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz --saida results/T2a_<data>
+python analysis/sistema.py --t1 results/T1_<data> --t2a results/T2a_<data> --t2b results/T2b_<data> \
+    --galeria-sistema ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz --galeria-ref ~/tcc-dados/galerias/mbf_ort_fp32.npz
+python analysis/figuras_sistema.py
+python scripts/t3_render.py --t3 results/T3_<data> --saida ~/tcc-demo --borrar todos
+```
