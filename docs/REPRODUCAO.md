@@ -43,7 +43,7 @@ Baixe cada base da página oficial e aceite os termos de uso.
 | --- | --- | --- |
 | CelebA | `img_align_celeba.zip`, `Anno/`, `Eval/` (versão alinhada) | `python -m frpi.io.celeba --raiz ~/tcc-dados/celeba --checar --testar-zip`; SHA-256 em `data/celeba.SHA256SUMS` |
 | LFW | imagens originais e `pairs.txt` (ou `fetch_lfw_pairs(subset="10_folds", funneled=False)`, usando só os JPG) | `python -m frpi.io.lfw --raiz ~/tcc-dados/lfw_sk/lfw_home --checar`; `data/lfw.SHA256SUMS` |
-| ChokePoint | `P1E_S1`–`P1E_S4` e `groundtruth` (`.tar.xz`), extraídos em `~/tcc-dados/chokepoint/ex/` (cada sessão traz um `.tar.xz` por câmera) | `python -m frpi.io.chokepoint --raiz ~/tcc-dados/chokepoint/ex --checar`; `data/chokepoint.SHA256SUMS` |
+| ChokePoint | `P1E_S1`–`P1E_S4`, `P1L_S1`–`P1L_S4`, `P2E_S1`–`P2E_S4`, `P2L_S1`–`P2L_S4` e `groundtruth` (`.tar.xz`), extraídos em `~/tcc-dados/chokepoint/ex/` (cada sessão traz um `.tar.xz` por câmera) | `python -m frpi.io.chokepoint --raiz ~/tcc-dados/chokepoint/ex --checar`; `data/chokepoint.SHA256SUMS` |
 
 *Splits* (só IDs e nomes de arquivo, versionados; semente 20261129):
 
