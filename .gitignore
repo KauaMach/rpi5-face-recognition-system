@@ -62,3 +62,5 @@ GIT_COMMIT
 *.key
 id_rsa*
 id_ed25519*
+!analysis/figures_sistema/*.png
+!analysis/figures_sistema/*.pdf
