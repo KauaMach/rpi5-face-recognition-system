@@ -1,0 +1,12 @@
+rotulo,config,entrada,K,tau,trilhas,trilhas_sem_gt,trilhas_conhecidas,trilhas_desconhecidas,fnir_trilha,fnir_ic95_lo,fnir_ic95_hi,fpir_trilha,fpir_ic95_lo,fpir_ic95_hi,git_commit
+e4_ref,scrfd500m ort fp32 mbf ort fp32,640x480,1,0.381786,81,4,38,39,0.0,0.0,0.0,0.0,0.0,0.0,5cdef9bc590531d26ef85bb60b9d056739b76bee
+e4_ncnnint8_mbf,scrfd500m ncnn int8 mbf ort fp32,640x640,1,0.381786,80,4,37,39,0.0,0.0,0.0,0.0,0.0,0.0,5150e2009f00ed0a4e00e8afdcfa31c28019086b
+e4_ref,scrfd500m ort fp32 mbf ort fp32,640x480,1,0.381786,81,4,38,39,0.0,0.0,0.0,0.0,0.0,0.0,bfc37746d7dbdf04721a8ea6768ef0cdbf217d26
+e4_ncnnint8_mbf,scrfd500m ncnn int8 mbf ort fp32,640x640,1,0.381786,80,4,37,39,0.0,0.0,0.0,0.0,0.0,0.0,d1a64e65376f6671dbbcd51261acd6b4ba5c0144
+e4_ref,scrfd500m ort fp32 mbf ort fp32,640x480,1,0.381786,81,4,38,39,0.0,0.0,0.0,0.0,0.0,0.0,0dc9cc851852d164075d4e89cc7b81ac0a9cb313
+e4_ncnnint8_mbf,scrfd500m ncnn int8 mbf ort fp32,640x640,1,0.381786,80,4,37,39,0.0,0.0,0.0,0.0,0.0,0.0,9fcd01500dda435a5889b903f308896e4a8701cc
+e4_ncnnint8_edgeface,scrfd500m ncnn int8 edgeface_xs ort fp32,640x640,1,0.483786,80,4,37,39,0.0,0.0,0.0,0.0,0.0,0.0,d3d91b77ee6d75e90d6ef3b6b2b48dc7d53495ce
+e5_mbf_O1,scrfd500m ncnn int8 mbf ort fp32,480x384,1,0.381786,79,2,38,39,0.0,0.0,0.0,0.0,0.0,0.0,0445f582fbf5ab7dce7bf7cafea7a41dd537a0e3
+e5_mbf_O1O2,scrfd500m ncnn int8 mbf ort fp32,480x384,15,0.381786,79,2,38,39,0.0,0.0,0.0,0.0,0.0,0.0,0445f582fbf5ab7dce7bf7cafea7a41dd537a0e3
+e5_edgeface_O1,scrfd500m ncnn int8 edgeface_xs ort fp32,480x384,1,0.483786,79,2,38,39,0.0,0.0,0.0,0.0,0.0,0.0,772701fd1d1d780650deed5aaf61fdc3db01c4d3
+e5_edgeface_O1O2,scrfd500m ncnn int8 edgeface_xs ort fp32,480x384,15,0.483786,79,2,38,39,0.0,0.0,0.0,0.0,0.0,0.0,772701fd1d1d780650deed5aaf61fdc3db01c4d3

@@ -1,0 +1,8 @@
+rotulo,trilhas_ref,trilhas_novo,identico
+e4_ref,81,81,True
+e4_ncnnint8_mbf,80,80,True
+e4_ncnnint8_edgeface,80,80,True
+e5_mbf_O1,79,79,True
+e5_mbf_O1O2,79,79,True
+e5_edgeface_O1,79,79,True
+e5_edgeface_O1O2,79,79,True
