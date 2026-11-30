@@ -1,0 +1,5 @@
+camera,trilhas,sem_anotacao,fnir_n,fnir_erros,fnir_taxa,fnir_cp95_lo,fnir_cp95_hi,fpir_n,fpir_erros,fpir_taxa,fpir_cp95_lo,fpir_cp95_hi,trocas,trilhas_com_troca,quadros_ate_final_p50,quadros_ate_final_p95,quadros_ate_final_max
+C1,79,2,38,0,0.0,0.0,0.0925,39,0,0.0,0.0,0.0903,14,14,0.0,15.0,15
+C2,81,5,37,0,0.0,0.0,0.0949,39,0,0.0,0.0,0.0903,11,11,0.0,15.0,15
+C3,80,5,36,0,0.0,0.0,0.0974,39,0,0.0,0.0,0.0903,12,12,0.0,15.0,15
+todas,240,12,111,0,0.0,0.0,0.0327,117,0,0.0,0.0,0.031,37,37,0.0,15.0,15
