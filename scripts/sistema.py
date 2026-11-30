@@ -2,7 +2,8 @@
 """Linha de comando do sistema de reconhecimento facial (cadastro, reconhecimento e demonstração).
 
 Exemplos:
-  python scripts/sistema.py cadastrar --galeria ~/galeria.npz --id maria --imagens m1.jpg m2.jpg m3.jpg
+  python scripts/sistema.py cadastrar --galeria ~/galeria.npz --id maria --nome "Maria Souza" --dado setor=TI \
+      --imagens m1.jpg m2.jpg m3.jpg
   python scripts/sistema.py listar --galeria ~/galeria.npz
   python scripts/sistema.py remover --galeria ~/galeria.npz --id maria
   python scripts/sistema.py reconhecer --galeria ~/galeria.npz --video entrada.mp4 --saida saida/ [--modo vazao]
@@ -47,6 +48,8 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("cadastrar"); c.add_argument("--galeria", type=Path, required=True); c.add_argument("--id", required=True)
     c.add_argument("--imagens", nargs="+", type=Path, required=True)
+    c.add_argument("--nome", help="nome exibido quando a pessoa for reconhecida (padrão: o id)")
+    c.add_argument("--dado", action="append", default=[], metavar="CHAVE=VALOR", help="dado extra da pessoa (repetível)")
     li = sub.add_parser("listar"); li.add_argument("--galeria", type=Path, required=True)
     rm = sub.add_parser("remover"); rm.add_argument("--galeria", type=Path, required=True); rm.add_argument("--id", required=True)
     r = sub.add_parser("reconhecer"); r.add_argument("--galeria", type=Path, required=True)
@@ -74,7 +77,10 @@ def main() -> int:
             s.carregar(a.galeria)
     if a.cmd == "cadastrar":
         imgs = [cv2.imread(str(p)) for p in a.imagens]
-        rel = s.cadastrar(a.id, [im for im in imgs if im is not None])
+        dados = dict(x.split("=", 1) for x in a.dado)
+        if a.nome:
+            dados["nome"] = a.nome
+        rel = s.cadastrar(a.id, [im for im in imgs if im is not None], dados or None)
         if not rel.aceito:
             print(f"cadastro recusado: nenhum rosto encontrado em {rel.imagens} imagens", file=sys.stderr)
             return 1
@@ -83,7 +89,8 @@ def main() -> int:
         return 0
     if a.cmd == "listar":
         for i in s.ids:
-            print(i)
+            d = s.dados(i)
+            print(i + (f"\t{d.get('nome', '')}\t" + "; ".join(f"{k}={v}" for k, v in d.items() if k != "nome") if d else ""))
         print(f"{len(s)} identidades", file=sys.stderr)
         return 0
     if a.cmd == "remover":
@@ -104,7 +111,10 @@ def main() -> int:
                 for e in sessao.passo(img):
                     eventos.append(e)
                     if e["evento"] in ("decide", "troca"):
-                        print(f"quadro {e['quadro']}: trilha {e['trilha']} → {e['id']} ({e['escore']})", flush=True)
+                        info = s.dados(e["id"]) if e["id"] != "desconhecido" else {}
+                        extra = "; ".join(f"{k}={v}" for k, v in info.items() if k != "nome")
+                        print(f"quadro {e['quadro']}: trilha {e['trilha']} → {s.nome(e['id']) if e['id'] != 'desconhecido' else 'desconhecido'}"
+                              f" ({e['escore']}){' | ' + extra if extra else ''}", flush=True)
                 n += 1
         except KeyboardInterrupt:
             pass

@@ -157,3 +157,27 @@ def test_vis_desenha_sem_alterar_o_quadro():
     out = vis.desenhar(q, 0, caixas, dec, borrar="todos", painel="Pi 5")
     assert (q == 80).all() and not np.array_equal(out, q)
     assert vis.decisao_em(dec, 0, 5) == ("ck_0004", 0.71) and vis.decisao_em(dec, 1, 5) is None
+
+
+def test_nome_e_dados(tmp_path):
+    s = sistema()
+    s.cadastrar("ana", [img(50)], {"nome": "Ana Lima", "setor": "TI"})
+    s.cadastrar("bia", [img(90)])
+    assert s.nome("ana") == "Ana Lima" and s.dados("ana")["setor"] == "TI"
+    assert s.nome("bia") == "bia" and s.dados("bia") == {}
+    s.salvar(tmp_path / "g.npz")
+    s2 = sistema().carregar(tmp_path / "g.npz")
+    assert s2.dados("ana") == {"nome": "Ana Lima", "setor": "TI"}
+    s2.remover("ana")
+    assert s2.dados("ana") == {}
+
+
+def test_registro_mostra_nome_cadastrado(tmp_path):
+    from frpi import vis
+    from frpi.sistema import gravar_registro
+    s = sistema(tau=0.5)
+    s.cadastrar("ana", [img(50)], {"nome": "Ana Lima"})
+    gravar_registro(s.executar(_video()), tmp_path)
+    _, dec = vis.ler_registro(tmp_path)
+    nomes = {i for v in dec.values() for _, i, _ in v}
+    assert "Ana Lima" in nomes and "ana" not in nomes

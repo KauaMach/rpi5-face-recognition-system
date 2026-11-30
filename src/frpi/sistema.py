@@ -17,6 +17,7 @@ identidade), `troca` (nova extração, identidade diferente) e `morre` (último 
 from __future__ import annotations
 
 import csv
+import json
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -105,6 +106,7 @@ class Sistema:
         self._criar_ext = criar_extrator or (lambda threads: _fabrica(self.cfg.extrator, self.cfg.motor_ext, self.cfg.prec_ext, threads, None, self.cfg.spinning))
         self._templates: dict[str, np.ndarray] = {}
         self._k: dict[str, int] = {}
+        self._dados: dict[str, dict] = {}
         self._det_cadastro = None
         self._ext_cadastro = None
 
@@ -126,13 +128,24 @@ class Sistema:
         T, ids = self.matriz()
         return Galeria(T, ids)
 
-    def definir(self, ident: str, tmpl: np.ndarray, k: int = 0):
+    def definir(self, ident: str, tmpl: np.ndarray, k: int = 0, dados: dict | None = None):
         t = np.asarray(tmpl, np.float32)
         self._templates[str(ident)] = t / np.linalg.norm(t)
         self._k[str(ident)] = int(k)
+        if dados:
+            self._dados[str(ident)] = {str(a): str(b) for a, b in dados.items()}
+
+    def dados(self, ident: str) -> dict:
+        """Dados cadastrados da pessoa (ex.: nome); vazio se não houver."""
+        return dict(self._dados.get(str(ident), {}))
+
+    def nome(self, ident: str) -> str:
+        """Nome para exibir: o campo `nome` dos dados ou o próprio identificador."""
+        return self._dados.get(str(ident), {}).get("nome", str(ident))
 
     def remover(self, ident: str) -> bool:
         self._k.pop(str(ident), None)
+        self._dados.pop(str(ident), None)
         return self._templates.pop(str(ident), None) is not None
 
     def salvar(self, caminho):
@@ -140,15 +153,17 @@ class Sistema:
         caminho = Path(caminho)
         caminho.parent.mkdir(parents=True, exist_ok=True)
         np.savez(caminho, templates=T, ids=np.array(ids), k=np.array([self._k.get(i, 0) for i in ids], np.int32),
-                 formato=np.array(FORMATO_GALERIA), extrator=np.array(f"{self.cfg.extrator}_{self.cfg.motor_ext}_{self.cfg.prec_ext}"))
+                 formato=np.array(FORMATO_GALERIA), extrator=np.array(f"{self.cfg.extrator}_{self.cfg.motor_ext}_{self.cfg.prec_ext}"),
+                 dados=np.array(json.dumps({i: self._dados[i] for i in ids if i in self._dados}, ensure_ascii=False)))
 
     def carregar(self, caminho):
         """Carrega uma galeria `.npz` (do sistema ou do benchmark: `templates` e `ids`; `k` é opcional)."""
         z = np.load(caminho)
         ks = z["k"].tolist() if "k" in z.files else [0] * len(z["ids"])
-        self._templates, self._k = {}, {}
+        dados = json.loads(str(z["dados"])) if "dados" in z.files else {}
+        self._templates, self._k, self._dados = {}, {}, {}
         for t, i, k in zip(z["templates"], z["ids"].tolist(), ks):
-            self.definir(str(i), t, k)
+            self.definir(str(i), t, k, dados.get(str(i)))
         return self
 
     # ---------- cadastro ----------
@@ -158,11 +173,11 @@ class Sistema:
             self._ext_cadastro = self._criar_ext(self.cfg.threads)
         return self._det_cadastro, self._ext_cadastro
 
-    def cadastrar(self, ident: str, imagens: list[np.ndarray]) -> RelatorioCadastro:
+    def cadastrar(self, ident: str, imagens: list[np.ndarray], dados: dict | None = None) -> RelatorioCadastro:
         """Detecta o maior rosto de cada imagem (até `k_max` imagens usadas), alinha, extrai e grava o *template*.
 
         Imagem sem rosto conta como falha e é pulada. Sem nenhum *embedding*, o cadastro é recusado e a galeria não
-        muda. Um id que já existe é substituído.
+        muda. Um id que já existe é substituído. `dados` (ex.: {"nome": "Maria"}) ficam guardados com o *template*.
         """
         det, ext = self._modelos_cadastro()
         rel = RelatorioCadastro(id=str(ident), imagens=len(imagens), usadas=0, falhas=0, aceito=False)
@@ -191,7 +206,7 @@ class Sistema:
             t0 = time.perf_counter_ns()
             tmpl = template(np.stack(embs))
             rel.t_template_ns = time.perf_counter_ns() - t0
-            self.definir(ident, tmpl, len(embs))
+            self.definir(ident, tmpl, len(embs), dados)
             rel.usadas, rel.aceito = len(embs), True
         return rel
 
@@ -229,6 +244,7 @@ class Sistema:
                         nucleos_ext=list(range(nd, 4)) if paralelo else None, max_quadros=max_quadros, registrar=True)
         r["eventos"] = eventos(r["caixas"], r["historico"], ids)
         r["ids"] = ids
+        r["pessoas"] = {i: self._dados[i] for i in ids if i in self._dados}
         r["modo"] = modo
         return r
 
@@ -342,12 +358,17 @@ def gravar_csv(linhas: list[dict], caminho, campos: list[str] | None = None):
 
 
 def gravar_registro(r: dict, pasta) -> None:
-    """Grava `eventos.csv`, `caixas.csv` e `trilhas.csv` de uma execução (sem imagens)."""
+    """Grava `eventos.csv`, `caixas.csv`, `trilhas.csv` e `pessoas.csv` (nome e dados de quem foi identificado) de uma
+    execução, sem imagens."""
     pasta = Path(pasta)
     gravar_csv(r["eventos"], pasta / "eventos.csv", ["volta", "quadro", "trilha", "evento", "id", "escore", "t_ns"])
     gravar_csv([dict(zip(("volta", "quadro", "trilha", "x1", "y1", "x2", "y2"), (c[0], c[1], c[2], *(round(v, 1) for v in c[3:]))))
                 for c in r["caixas"]], pasta / "caixas.csv", ["volta", "quadro", "trilha", "x1", "y1", "x2", "y2"])
     gravar_csv(resumo_trilhas(r), pasta / "trilhas.csv")
+    vistos = sorted({e["id"] for e in r["eventos"] if e["id"] not in ("", "desconhecido")})
+    pessoas = r.get("pessoas", {})
+    gravar_csv([{"id": i, "nome": pessoas.get(i, {}).get("nome", i), "dados": json.dumps(pessoas.get(i, {}), ensure_ascii=False)}
+                for i in vistos], pasta / "pessoas.csv", ["id", "nome", "dados"])
 
 
 def config_dict(cfg: ConfigSistema) -> dict:

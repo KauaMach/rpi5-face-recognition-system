@@ -32,7 +32,19 @@ def ler_registro(pasta) -> tuple[dict, dict]:
                 dec.setdefault(int(r["trilha"]), []).append((int(r["quadro"]), r["id"], float(r["escore"])))
     for v in dec.values():
         v.sort()
+    nomes = ler_pessoas(pasta)
+    if nomes:
+        dec = {t: [(q, nomes.get(i, i), e) for q, i, e in v] for t, v in dec.items()}
     return caixas, dec
+
+
+def ler_pessoas(pasta) -> dict:
+    """id → nome, de `pessoas.csv` (se existir)."""
+    arq = Path(pasta) / "pessoas.csv"
+    if not arq.exists():
+        return {}
+    with open(arq, encoding="utf-8") as f:
+        return {r["id"]: r["nome"] for r in csv.DictReader(f) if r["nome"] and r["nome"] != r["id"]}
 
 
 def decisao_em(dec: dict, tid: int, q: int):
