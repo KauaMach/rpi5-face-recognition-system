@@ -102,3 +102,12 @@ Mesmo sistema e mesmos parâmetros da seção 8 (τ = 0,381786, K = 15), sem aju
 | T5 repetição estendida | Pi, como o T2b, 30 repetições por modo | FPS, p50, p95 e energia estimada nos dois modos, com IC95% | descritivo; a até 5% do T2b |
 | T6 réplica em outra base | notebook (as decisões não dependem da máquina) | VidTIMIT (43 pessoas, Zenodo 158963): 22 cadastradas (semente 20261130) com 5 quadros da frase `sa1`, galeria do T1 + 22; teste na rotação da cabeça das sessões 2 e 3 (rosto de frente a perfil) e nas frases restantes; por vídeo e por quadro, como no T4 | descritivo |
 | Equidade | notebook | CelebA, N = 1.000, k = 1 e 5: FNIR e FPIR por gênero com limiar global × limiar pelo grupo da identidade candidata | descritivo |
+
+## 10. Taxa de processamento (T7), fixada antes de rodar (D49)
+
+Uma câmera entrega no máximo 30 quadros/s; o sistema processa mais que isso (seção 9), e uma pessoa fica de 1 a 3 s diante da câmera. O T7 mede quanto acerto e quanta energia custam processar menos quadros (1 de cada p: 30, 15, 10 e 5 quadros/s), com o mesmo sistema (τ, K = 15 quadros processados, galeria do T1).
+
+| Teste | Onde | O que mede | Critério |
+| --- | --- | --- | --- |
+| T7a acerto × taxa | notebook | os vídeos do T4 com p = 2, 3 e 6 (p = 1 é o próprio T4): nome certo, nome errado, desconhecido aceito, quadros com o nome certo e tempo até o nome certo (quadros da câmera × 33,3 ms), nos vídeos presentes em todas as taxas | descritivo |
+| T7b energia × taxa | Pi, 5 execuções de 70 s, W = 29, T₀ = 63 °C | o sistema no ritmo da câmera (espera ociosa até o próximo quadro chegar): modo "resposta" a 30, 15, 10 e 5 quadros/s e modo "vazão" a 30; potência média e energia estimadas pelo PMIC, por segundo e por pessoa, e p95 por quadro | taxa recomendada: a menor cujo acerto por trilha (T7a) não caia em relação a 30 quadros/s e cujo tempo até o nome (p95) fique abaixo de 1 s |

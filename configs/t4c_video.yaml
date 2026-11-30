@@ -1,0 +1,59 @@
+# Complemento do T4 (D47): vídeos do P1E nas câmeras C2 e C3, que não estavam no Pi quando o T4 rodou.
+protocolo:
+  exp_id: T4c
+  repeticoes: 1
+  semente: 20261130
+  W: 0
+  T0_c: 63.0
+  espera_max_s: 300
+  spinning: 1
+  cooler: ativo
+configuracoes:
+- id: t4_P1E_S2_C2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1E_S2_C2
+  sistema:
+    modo: vazao
+- id: t4_P1E_S2_C3
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1E_S2_C3
+  sistema:
+    modo: vazao
+- id: t4_P1E_S3_C2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1E_S3_C2
+  sistema:
+    modo: vazao
+- id: t4_P1E_S3_C3
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1E_S3_C3
+  sistema:
+    modo: vazao
+- id: t4_P1E_S4_C2
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1E_S4_C2
+  sistema:
+    modo: vazao
+- id: t4_P1E_S4_C3
+  modelo: demo
+  extrator: mbf
+  otimizacoes: O1+O2+O3
+  galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+  seq: P1E_S4_C3
+  sistema:
+    modo: vazao

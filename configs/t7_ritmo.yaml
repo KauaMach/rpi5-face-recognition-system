@@ -1,0 +1,9 @@
+# T7b (D49): energia e tempo no ritmo de uma câmera (30 quadros/s) e com menos quadros por segundo (1 de cada p).
+# python -m frpi.bench.e1 --config configs/t7_ritmo.yaml --saida results/T7b_<data>
+protocolo: {exp_id: T7b, repeticoes: 5, semente: 20261130, W: 29, duracao_s: 70, T0_c: 63.0, espera_max_s: 300, spinning: 1, cooler: ativo}
+configuracoes:
+  - {id: ritmo_resposta_p1, modelo: sistema, extrator: mbf, otimizacoes: O1+O2, galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz, seq: P1E_S2_C1, n_quadros: 1200, passo: 1, ritmo_hz: 30.0, sistema: {modo: resposta}}
+  - {id: ritmo_resposta_p2, modelo: sistema, extrator: mbf, otimizacoes: O1+O2, galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz, seq: P1E_S2_C1, n_quadros: 1200, passo: 2, ritmo_hz: 15.0, sistema: {modo: resposta}}
+  - {id: ritmo_resposta_p3, modelo: sistema, extrator: mbf, otimizacoes: O1+O2, galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz, seq: P1E_S2_C1, n_quadros: 1200, passo: 3, ritmo_hz: 10.0, sistema: {modo: resposta}}
+  - {id: ritmo_resposta_p6, modelo: sistema, extrator: mbf, otimizacoes: O1+O2, galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz, seq: P1E_S2_C1, n_quadros: 1200, passo: 6, ritmo_hz: 5.0, sistema: {modo: resposta}}
+  - {id: ritmo_vazao_p1, modelo: sistema, extrator: mbf, otimizacoes: O1+O2+O3, galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz, seq: P1E_S2_C1, n_quadros: 1200, passo: 1, ritmo_hz: 30.0, sistema: {modo: vazao}}
