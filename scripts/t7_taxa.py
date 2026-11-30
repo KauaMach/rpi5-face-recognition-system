@@ -23,9 +23,12 @@ def main():
     ap.add_argument("--passos", default="2,3,6")
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--galeria", type=Path, default=Path("~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz"))
+    ap.add_argument("--reverso", action="store_true", help="percorre os vídeos do fim para o começo (2º processo em paralelo)")
     a = ap.parse_args()
     ck = caminhos()["dados"] / "chokepoint" / "ex"
     seqs = sorted(p.stem for p in (ck / "groundtruth").glob("*.xml") if not p.stem.startswith("P1E_S1") and "_S5" not in p.stem)
+    if a.reverso:
+        seqs = seqs[::-1]
     cfg = ConfigSistema.de_yaml(RAIZ_REPO / "configs" / "sistema.yaml"); cfg.threads = a.threads
     s = Sistema(cfg).carregar(a.galeria.expanduser())
     for seq in seqs:

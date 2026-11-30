@@ -152,3 +152,22 @@ python analysis/sistema.py --t1 results/T1_<data> --t2a results/T2a_<data> --t2b
 python analysis/figuras_sistema.py
 python scripts/t3_render.py --t3 results/T3_<data> --saida ~/tcc-demo --borrar todos
 ```
+
+## 9. Testes ampliados (T4–T7, equidade; `docs/PROTOCOLO.md`, seções 9 e 10)
+
+```bash
+# dados: ChokePoint P1L, P2E e P2L (Zenodo 815657; SHA-256 em data/chokepoint.SHA256SUMS) extraídos em
+# ~/tcc-dados/chokepoint/ex/quadros/<seq>/ e copiados para o Pi; VidTIMIT (Zenodo 158963) em ~/tcc-dados/vidtimit/
+python scripts/gerar_t4.py                                  # configs/t4_video.yaml (69 vídeos)
+# no Pi: setsid nohup bash scripts/fila9_pi.sh <data> &      # T4 (vídeo completo, com registro)
+# no Pi: setsid nohup bash scripts/fila8_pi.sh <data> &      # T5 (30 execuções por modo)
+# no Pi: setsid nohup bash scripts/fila10_pi.sh <data> &     # complemento do T4 e T7b (ritmo de câmera)
+python analysis/reconhecimento.py results/T4_<data> results/T4c_<data> \
+    --saida analysis/tables_sistema/reconhecimento --figuras analysis/figures_sistema
+python analysis/video.py results/T5_<data> --saida analysis/tables_sistema/video_t5
+python scripts/t6_vidtimit.py --saida results/T6_<data>      # réplica na VidTIMIT (notebook)
+python scripts/t7_taxa.py --saida results/T7a_<data>         # acerto com 15, 10 e 5 quadros/s (notebook)
+python analysis/reconhecimento.py results/T4_<data> results/T4c_<data> results/T7a_<data> --saida analysis/tables_sistema/taxa
+python analysis/video.py results/T7b_<data> --saida analysis/tables_sistema/video_t7b
+python analysis/equidade.py                                  # limiar global × por grupo (CelebA)
+```
