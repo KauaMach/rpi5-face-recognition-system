@@ -1,0 +1,4 @@
+conjunto,videos_conhecidos,corretos,acerto,acerto_ic95_lo,nome_errado,nome_errado_ic95_hi,nao_reconhecidos,videos_desconhecidos,falsos_positivos,fpir,fpir_ic95_hi,videos_com_algum_nome_errado,frac_quadros_nome_certo_media,ms_ate_nome_p50,ms_ate_nome_p95
+cabeca,44,44,1.0,0.9195800602364241,0,0.08041993976357587,0,42,0,0.0,0.08408385494035513,0,1.0,0.0,0.0
+frases,176,176,1.0,0.979258582266156,0,0.02074141773384391,0,168,0,0.0,0.021718302138675937,0,1.0,0.0,0.0
+todos,220,220,1.0,0.9833721604600063,0,0.01662783953999374,0,210,0,0.0,0.017412708267863678,0,1.0,0.0,0.0
