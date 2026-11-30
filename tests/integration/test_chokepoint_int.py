@@ -32,6 +32,7 @@ def test_quadros_batem_com_o_xml():
 
 
 def test_meta():
-    assert meta("P1E_S3_C1") == {"portal": 1, "sentido": "E", "sessao": 3, "camera": 1}
+    assert meta("P1E_S3_C1") == {"portal": 1, "sentido": "E", "sessao": 3, "camera": 1, "parte": 0}
+    assert meta("P2L_S4_C2.2") == {"portal": 2, "sentido": "L", "sessao": 4, "camera": 2, "parte": 2}
     with pytest.raises(ValueError):
         meta("P1X_S1")

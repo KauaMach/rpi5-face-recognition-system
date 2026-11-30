@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 
-PADRAO = re.compile(r"^P(?P<portal>\d)(?P<sentido>[EL])_S(?P<sessao>\d)_C(?P<camera>\d)$")
+PADRAO = re.compile(r"^P(?P<portal>\d)(?P<sentido>[EL])_S(?P<sessao>\d)_C(?P<camera>\d)(?:\.(?P<parte>\d))?$")  # portal 2: partes .1 e .2
 
 
 @dataclass(frozen=True)
@@ -42,7 +42,7 @@ def meta(seq: str) -> dict:
     m = PADRAO.match(seq)
     if not m:
         raise ValueError(f"nome de sequência inesperado: {seq}")
-    return {"portal": int(m["portal"]), "sentido": m["sentido"], "sessao": int(m["sessao"]), "camera": int(m["camera"])}
+    return {"portal": int(m["portal"]), "sentido": m["sentido"], "sessao": int(m["sessao"]), "camera": int(m["camera"]), "parte": int(m["parte"]) if m["parte"] else 0}
 
 
 def ler_groundtruth(xml: Path) -> dict[int, list[Olhos]]:
