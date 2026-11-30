@@ -91,3 +91,14 @@ O sistema usa a configuração já recomendada: SCRFD-500M INT8 no NCNN (entrada
 | T3 demonstração | Pi (registro) + notebook (desenho) | uma passada do modo "vazão" em P1E_S3_C1 com caixas, trilhas, decisões e tempos | material publicado com rostos borrados; vídeo fora do Git |
 
 Descarte: o mesmo da seção 4.
+
+## 9. Testes ampliados (T4–T6), fixados antes de rodar (D46–D48)
+
+Mesmo sistema e mesmos parâmetros da seção 8 (τ = 0,381786, K = 15), sem ajuste. A hipótese térmica sem refrigeração ativa (H7 nesta numeração) sai do escopo: exige intervenção física na placa e fica como trabalho futuro.
+
+| Teste | Onde | O que mede | Critério |
+| --- | --- | --- | --- |
+| T4 vídeo ampliado | Pi, modo "vazão", uma passada por vídeo com registro, T₀ = 63 °C | todos os vídeos anotados do ChokePoint fora do cadastro: P1E S2–S4, P1L S1–S4 (outro sentido), P2E e P2L S1–S4 (outra porta), câmeras C1–C3; galeria do T1. Por trilha: nome certo, nome errado, cadastrado não reconhecido, desconhecido aceito (IC exato), por cena, câmera e passagem; por quadro: fração com o nome certo e erro por largura do rosto; tempo até o nome certo numa câmera de 30 quadros/s (quadros × 33,3 ms + latência medida do quadro); rostos e pessoas identificadas por quadro; FPS e latência por vídeo | descritivo; erros são resultado |
+| T5 repetição estendida | Pi, como o T2b, 30 repetições por modo | FPS, p50, p95 e energia estimada nos dois modos, com IC95% | descritivo; a até 5% do T2b |
+| T6 réplica em outra base | notebook (as decisões não dependem da máquina) | VidTIMIT (43 pessoas, Zenodo 158963): 22 cadastradas (semente 20261130) com 5 quadros da frase `sa1`, galeria do T1 + 22; teste na rotação da cabeça das sessões 2 e 3 (rosto de frente a perfil) e nas frases restantes; por vídeo e por quadro, como no T4 | descritivo |
+| Equidade | notebook | CelebA, N = 1.000, k = 1 e 5: FNIR e FPIR por gênero com limiar global × limiar pelo grupo da identidade candidata | descritivo |
