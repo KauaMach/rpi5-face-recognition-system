@@ -1,0 +1,7 @@
+tid,quadros,quadros_com_gt,pessoa,conhecida,decisao,escore,acerto
+0,116,69,0021,False,desconhecido,0.201799,True
+1,123,75,0022,True,ck_0022,0.698728,True
+2,120,68,0002,False,desconhecido,0.21291,True
+3,16,0,,,ck_0015,0.383792,
+4,114,70,0015,True,ck_0015,0.600766,True
+5,129,71,0003,False,desconhecido,0.165375,True

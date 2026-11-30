@@ -1,0 +1,14 @@
+tid,quadros,quadros_com_gt,pessoa,conhecida,decisao,escore,acerto
+0,150,68,0021,False,desconhecido,0.31687,True
+1,23,0,,,desconhecido,0.160735,
+2,1,0,,,desconhecido,0.196423,
+3,154,86,0003,False,desconhecido,0.176026,True
+4,18,0,,,desconhecido,0.191541,
+5,2,0,,,desconhecido,0.152062,
+6,2,0,,,desconhecido,0.152825,
+7,138,69,0022,True,ck_0022,0.634876,True
+8,8,0,,,desconhecido,0.171106,
+9,21,0,,,desconhecido,0.322318,
+10,5,0,,,desconhecido,0.169044,
+11,136,68,0015,True,ck_0015,0.615215,True
+12,15,0,,,desconhecido,0.169616,

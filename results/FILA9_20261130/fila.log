@@ -1,0 +1,153 @@
+inicio 2026-11-30T21:47:40Z commit a58213e5aff22a4cb337ef140a3b10a77b21397a frpi=/home/pi/tcc/sistema/src/frpi/__init__.py
+..................................................................       [100%]
+=============================== warnings summary ===============================
+tests/unit/test_sistema.py::test_paridade_resposta_vazao
+  /usr/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=27197) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+66 passed, 1 warning in 8.12s
+testes: ok 2026-11-30T21:48:06Z
+Premature end of JPEG file
+Premature end of JPEG file
+Premature end of JPEG file
+Premature end of JPEG file
+[ WARN:0@0.453] global loadsave.cpp:279 findDecoder imread_('/home/pi/tcc-dados/chokepoint/ex/quadros/P1E_S4_C3/00000000.jpg'): can't open/read file: check file path/integrity
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 334, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 328, in main
+    executar(cfg, conf["protocolo"], a.executar, int(rep), a.saida)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 161, in executar
+    return sistema_runs.executar(cfg, prot, run_id, rep, saida)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/sistema_runs.py", line 188, in executar
+    return _executar_trecho(cfg, prot, run_id, rep, saida, demo=True)
+  File "/home/pi/tcc/sistema/src/frpi/bench/sistema_runs.py", line 139, in _executar_trecho
+    quadros, gts, nums = video.carregar_trecho(ck, cfg["seq"], cfg.get("n_quadros"))
+                         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/pipeline/video.py", line 42, in carregar_trecho
+    quadros.append(cv2.resize(img, tam, interpolation=cv2.INTER_AREA))
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/imgproc/src/resize.cpp:3587: error: (-215:Assertion failed) !ssize.empty() in function 'resize'
+
+[ WARN:0@0.459] global loadsave.cpp:279 findDecoder imread_('/home/pi/tcc-dados/chokepoint/ex/quadros/P1E_S2_C3/00000000.jpg'): can't open/read file: check file path/integrity
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 334, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 328, in main
+    executar(cfg, conf["protocolo"], a.executar, int(rep), a.saida)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 161, in executar
+    return sistema_runs.executar(cfg, prot, run_id, rep, saida)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/sistema_runs.py", line 188, in executar
+    return _executar_trecho(cfg, prot, run_id, rep, saida, demo=True)
+  File "/home/pi/tcc/sistema/src/frpi/bench/sistema_runs.py", line 139, in _executar_trecho
+    quadros, gts, nums = video.carregar_trecho(ck, cfg["seq"], cfg.get("n_quadros"))
+                         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/pipeline/video.py", line 42, in carregar_trecho
+    quadros.append(cv2.resize(img, tam, interpolation=cv2.INTER_AREA))
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/imgproc/src/resize.cpp:3587: error: (-215:Assertion failed) !ssize.empty() in function 'resize'
+
+[ WARN:0@0.455] global loadsave.cpp:279 findDecoder imread_('/home/pi/tcc-dados/chokepoint/ex/quadros/P1E_S3_C3/00000000.jpg'): can't open/read file: check file path/integrity
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 334, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 328, in main
+    executar(cfg, conf["protocolo"], a.executar, int(rep), a.saida)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 161, in executar
+    return sistema_runs.executar(cfg, prot, run_id, rep, saida)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/sistema_runs.py", line 188, in executar
+    return _executar_trecho(cfg, prot, run_id, rep, saida, demo=True)
+  File "/home/pi/tcc/sistema/src/frpi/bench/sistema_runs.py", line 139, in _executar_trecho
+    quadros, gts, nums = video.carregar_trecho(ck, cfg["seq"], cfg.get("n_quadros"))
+                         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/pipeline/video.py", line 42, in carregar_trecho
+    quadros.append(cv2.resize(img, tam, interpolation=cv2.INTER_AREA))
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/imgproc/src/resize.cpp:3587: error: (-215:Assertion failed) !ssize.empty() in function 'resize'
+
+[ WARN:0@0.458] global loadsave.cpp:279 findDecoder imread_('/home/pi/tcc-dados/chokepoint/ex/quadros/P1E_S2_C2/00000000.jpg'): can't open/read file: check file path/integrity
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 334, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 328, in main
+    executar(cfg, conf["protocolo"], a.executar, int(rep), a.saida)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 161, in executar
+    return sistema_runs.executar(cfg, prot, run_id, rep, saida)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/sistema_runs.py", line 188, in executar
+    return _executar_trecho(cfg, prot, run_id, rep, saida, demo=True)
+  File "/home/pi/tcc/sistema/src/frpi/bench/sistema_runs.py", line 139, in _executar_trecho
+    quadros, gts, nums = video.carregar_trecho(ck, cfg["seq"], cfg.get("n_quadros"))
+                         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/pipeline/video.py", line 42, in carregar_trecho
+    quadros.append(cv2.resize(img, tam, interpolation=cv2.INTER_AREA))
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/imgproc/src/resize.cpp:3587: error: (-215:Assertion failed) !ssize.empty() in function 'resize'
+
+[ WARN:0@0.458] global loadsave.cpp:279 findDecoder imread_('/home/pi/tcc-dados/chokepoint/ex/quadros/P1E_S3_C2/00000000.jpg'): can't open/read file: check file path/integrity
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 334, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 328, in main
+    executar(cfg, conf["protocolo"], a.executar, int(rep), a.saida)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 161, in executar
+    return sistema_runs.executar(cfg, prot, run_id, rep, saida)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/sistema_runs.py", line 188, in executar
+    return _executar_trecho(cfg, prot, run_id, rep, saida, demo=True)
+  File "/home/pi/tcc/sistema/src/frpi/bench/sistema_runs.py", line 139, in _executar_trecho
+    quadros, gts, nums = video.carregar_trecho(ck, cfg["seq"], cfg.get("n_quadros"))
+                         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/pipeline/video.py", line 42, in carregar_trecho
+    quadros.append(cv2.resize(img, tam, interpolation=cv2.INTER_AREA))
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/imgproc/src/resize.cpp:3587: error: (-215:Assertion failed) !ssize.empty() in function 'resize'
+
+[ WARN:0@0.458] global loadsave.cpp:279 findDecoder imread_('/home/pi/tcc-dados/chokepoint/ex/quadros/P1E_S4_C2/00000000.jpg'): can't open/read file: check file path/integrity
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 334, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 328, in main
+    executar(cfg, conf["protocolo"], a.executar, int(rep), a.saida)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/e1.py", line 161, in executar
+    return sistema_runs.executar(cfg, prot, run_id, rep, saida)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/bench/sistema_runs.py", line 188, in executar
+    return _executar_trecho(cfg, prot, run_id, rep, saida, demo=True)
+  File "/home/pi/tcc/sistema/src/frpi/bench/sistema_runs.py", line 139, in _executar_trecho
+    quadros, gts, nums = video.carregar_trecho(ck, cfg["seq"], cfg.get("n_quadros"))
+                         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/tcc/sistema/src/frpi/pipeline/video.py", line 42, in carregar_trecho
+    quadros.append(cv2.resize(img, tam, interpolation=cv2.INTER_AREA))
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/imgproc/src/resize.cpp:3587: error: (-215:Assertion failed) !ssize.empty() in function 'resize'
+
+T4: ok 2026-11-30T23:09:47Z
