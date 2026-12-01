@@ -58,24 +58,26 @@ def ler_quadro(proc, w, h):
 
 def preview(a, s):
     proc, _ = abrir_camera(a.largura, a.altura, a.fps)
-    sess, img = s.sessao(), None
+    sess, img, melhor, caixas = s.sessao(), None, -1, []
     try:
-        for _ in range(60):  # 2 s: exposição automática estabiliza e as trilhas nascem
+        for _ in range(300):  # 10 s: guarda o quadro com mais rostos detectados
             yuv = ler_quadro(proc, a.largura, a.altura)
             if yuv is None:
                 break
-            img = cv2.cvtColor(yuv, cv2.COLOR_YUV2BGR_I420)
-            sess.passo(img)
+            q = cv2.cvtColor(yuv, cv2.COLOR_YUV2BGR_I420)
+            sess.passo(q)
+            if len(sess.caixas) > melhor:
+                melhor, img, caixas = len(sess.caixas), q.copy(), list(sess.caixas)
     finally:
         proc.terminate(); proc.wait()
     if img is None:
         print("a câmera não entregou quadros", file=sys.stderr)
         return 1
-    for _, _, tid, x1, y1, x2, y2 in sess.caixas:
+    for _, _, tid, x1, y1, x2, y2 in caixas:
         cv2.rectangle(img, (int(x1), int(y1)), (int(x2), int(y2)), (0, 200, 0), 2)
         cv2.putText(img, f"#{tid}", (int(x1), max(12, int(y1) - 4)), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 200, 0), 1)
     cv2.imwrite(str(Path(a.preview).expanduser()), img)
-    print(f"preview: {len(sess.caixas)} rostos detectados no último quadro; {a.preview}")
+    print(f"preview: até {melhor} rostos detectados num quadro em 10 s; {a.preview}")
     return 0
 
 
