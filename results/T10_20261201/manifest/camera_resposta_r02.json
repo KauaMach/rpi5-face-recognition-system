@@ -1,0 +1,37 @@
+{
+ "git_commit": "2d614931e72c9d73ea748e3d90fd5bf887f74e6e",
+ "run_id": "camera_resposta_r02",
+ "inicio_utc": "2026-12-01T16:39:16.308+00:00",
+ "fim_utc": "2026-12-01T16:40:27.853+00:00",
+ "camera": "IMX219 (CSI)",
+ "comando_camera": "rpicam-vid --save-pts results/T10_20261201/pts/camera_resposta_r02.txt -t 0 -n --codec yuv420 --width 640 --height 480 --framerate 30 --mode 1640:1232 --flush -o -",
+ "sistema": {
+  "detector": "scrfd500m",
+  "motor_det": "ncnn",
+  "prec_det": "int8",
+  "entrada": [
+   480,
+   384
+  ],
+  "entrada_cadastro": [
+   640,
+   640
+  ],
+  "extrator": "mbf",
+  "motor_ext": "ort",
+  "prec_ext": "fp32",
+  "threads": 4,
+  "K": 15,
+  "tau": 0.381786,
+  "modo": "resposta",
+  "nucleos_det": 3,
+  "spinning": 1,
+  "k_max": 5
+ },
+ "galeria": "/home/pi/tcc-dados/galerias/sistema_mbf_ort_fp32.npz",
+ "observacoes": {
+  "quadros_medidos": 2100,
+  "duracao_medida_s": 70.01970229899996,
+  "W": 29
+ }
+}

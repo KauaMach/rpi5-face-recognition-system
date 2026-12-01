@@ -127,6 +127,13 @@ Gerado por `analysis/numeros_texto.py` a partir dos arquivos de resultados.
 | pior sorteio: trilhas aceitas | 16 (2,4%) |
 | (sorteio, desconhecido) com alguma trilha aceita | 2,7% |
 | pares desconhecido>nome dado | 0012>0026, 0026>0012 |
+| **— T10: câmera CSI real filmando um monitor (mediana de 5 execuções de 70 s)** | |
+| FPS; quadros perdidos pela câmera | 30,0; 0 |
+| processamento p50; p95 (ms) | 17,7; 68,8 |
+| conversão YUV→BGR p50 (ms) | 0,31 |
+| quadros acima de 33,3 ms | 11% |
+| CPU; potência (W); temperatura máx. (°C) | 62%; 5,04; 65,0 |
+| vídeo em memória no mesmo ritmo (T7b): CPU; potência (W) | 49%; 3,55 |
 | **— T8: 30 min contínuos (modo vazão)** | |
 | r01 | partida 59,5 °C; FPS 2 min 55,0 → 5 min finais 55,1 (0,2%); máx. 71,0 °C; freq. mín. 2.400 MHz; throttling novo False; 5,55 W |
 | r02 | partida 56,2 °C; FPS 2 min 54,5 → 5 min finais 54,6 (0,1%); máx. 74,3 °C; freq. mín. 2.400 MHz; throttling novo False; 5,57 W |

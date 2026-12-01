@@ -1,0 +1,6 @@
+run_id,inicio_utc,fim_utc,temp_inicio_c,throttled_antes,throttled_depois,quadros,duracao_s,valida,motivo
+camera_resposta_r01,2026-12-01T16:38:04.679+00:00,2026-12-01T16:39:16.307+00:00,52.90,0x0,0x0,2100,70.02,True,
+camera_resposta_r02,2026-12-01T16:39:16.308+00:00,2026-12-01T16:40:27.853+00:00,62.80,0x0,0x0,2100,70.02,True,
+camera_resposta_r03,2026-12-01T16:40:27.871+00:00,2026-12-01T16:41:39.407+00:00,62.80,0x0,0x0,2100,70.02,True,
+camera_resposta_r04,2026-12-01T16:41:41.408+00:00,2026-12-01T16:42:53.016+00:00,58.95,0x0,0x0,2099,70.07,True,
+camera_resposta_r05,2026-12-01T16:42:55.017+00:00,2026-12-01T16:44:06.564+00:00,58.95,0x0,0x0,2100,70.02,True,

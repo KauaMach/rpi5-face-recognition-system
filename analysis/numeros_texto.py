@@ -210,6 +210,21 @@ def main():
         pares = sorted({x for v in r["aceitos_como"].dropna() for x in str(v).split()})
         L.append(("pares desconhecido>nome dado", ", ".join(pares)))
 
+
+    # T10: câmera real (analysis/camera.py)
+    cr = TS / "camera_resumo.csv"
+    if cr.exists():
+        c = pd.read_csv(cr, index_col=0)
+        k, v7 = c.loc["camera_real"], c.loc["video_em_memoria_T7b"] if "video_em_memoria_T7b" in c.index else None
+        L.append(("— T10: câmera CSI real filmando um monitor (mediana de 5 execuções de 70 s)", ""))
+        L += [("FPS; quadros perdidos pela câmera", f"{num(k['fps'])}; {int(k['perdidos_camera'])}"),
+              ("processamento p50; p95 (ms)", f"{num(k['proc_p50_ms'])}; {num(k['proc_p95_ms'])}"),
+              ("conversão YUV→BGR p50 (ms)", num(k["conv_p50_ms"], 2)),
+              ("quadros acima de 33,3 ms", pct(k["frac_acima_33ms"], 0)),
+              ("CPU; potência (W); temperatura máx. (°C)", f"{num(k['cpu_pct'], 0)}%; {num(k['pmic_w'], 2)}; {num(k['temp_max_c'])}")]
+        if v7 is not None:
+            L.append(("vídeo em memória no mesmo ritmo (T7b): CPU; potência (W)", f"{num(v7['cpu_pct'], 0)}%; {num(v7['pmic_w'], 2)}"))
+
     # T8: estabilidade térmica
     t8 = sorted(R.glob("T8_*"))
     if t8 and (t8[-1] / "e6_resumo.csv").exists():

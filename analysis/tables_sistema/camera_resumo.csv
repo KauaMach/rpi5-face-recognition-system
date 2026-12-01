@@ -1,0 +1,3 @@
+,execucoes,quadros,fps,quadros_camera,perdidos_camera,proc_p50_ms,proc_p95_ms,conv_p50_ms,quadro_p50_ms,quadro_p95_ms,frac_acima_33ms,cpu_pct,pmic_w,temp_max_c,freq_min_mhz
+camera_real,5,2100.0,29.991431019708656,2129.0,0.0,17.652804,68.7884786999997,0.30567750000000005,17.970675999999997,69.0912829999997,0.11005240590757503,62.30387323943662,5.043172,65.0,2400.017
+video_em_memoria_T7b,5,,,,,,,,,,,49.3809375,3.549263975,,
