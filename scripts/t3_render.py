@@ -27,6 +27,9 @@ def main():
     ap.add_argument("--saida", type=Path, required=True)
     ap.add_argument("--borrar", choices=["todos", "desconhecidos", "nenhum"], default="todos")
     ap.add_argument("--segundos", type=float, default=45.0)
+    ap.add_argument("--inicio", type=int, help="primeiro quadro do trecho (substitui a janela com mais decisões)")
+    ap.add_argument("--fim", type=int, help="quadro final (exclusivo) do trecho, com --inicio")
+    ap.add_argument("--nome", default="demo.mp4", help="nome do vídeo de saída")
     a = ap.parse_args()
     saida = Path(str(a.saida).replace("~", str(Path.home())))
     saida.mkdir(parents=True, exist_ok=True)
@@ -46,6 +49,8 @@ def main():
     soma = np.convolve(marcas, np.ones(n_jan), mode="valid") if len(quadros) > n_jan else np.array([marcas.sum()])
     ini = int(np.argmax(soma))
     fim = min(len(quadros), ini + n_jan)
+    if a.inicio is not None:
+        ini, fim = a.inicio, min(len(quadros), a.fim or a.inicio + n_jan)
     # quadros de exemplo: uma troca (antes e depois: a decisão é revista enquanto o rosto cresce) e um desconhecido;
     # sem troca, um conhecido no lugar do par
     ev = {"antes_troca": None, "depois_troca": None, "conhecido": None, "desconhecido": None}
@@ -59,7 +64,7 @@ def main():
                 ev["antes_troca"], ev["depois_troca"] = q - 1, q + 1
     ordem = ("antes_troca", "depois_troca", "desconhecido") if ev["antes_troca"] is not None else ("conhecido", "desconhecido")
     pngs = {ev[k]: saida / f"quadro_{k}.png" for k in ordem if ev[k] is not None and ev[k] < len(quadros)}
-    n = vis.renderizar(((q, quadros[q]) for q in range(ini, fim)), caixas, dec, saida / "demo.mp4", fps_video=30.0,
+    n = vis.renderizar(((q, quadros[q]) for q in range(ini, fim)), caixas, dec, saida / a.nome, fps_video=30.0,
                        borrar=a.borrar, tempos=tempos, fps_medido=fps_medido)
     for q, arq in pngs.items():
         img = vis.desenhar(quadros[q], q, caixas, dec, a.borrar, None)
@@ -67,7 +72,7 @@ def main():
     imgs = [cv2.imread(str(saida / f"quadro_{k}.png")) for k in ordem if (saida / f"quadro_{k}.png").exists()]
     if imgs:
         cv2.imwrite(str(saida / "quadros_demo.png"), np.hstack(imgs))
-    print(f"demo.mp4: {n} quadros ({ini}–{fim}); exemplos: {ev}; FPS da passada no Pi: {fps_medido:.1f}")
+    print(f"{a.nome}: {n} quadros ({ini}–{fim}); exemplos: {ev}; FPS da passada no Pi: {fps_medido:.1f}")
 
 
 if __name__ == "__main__":
