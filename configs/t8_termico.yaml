@@ -1,0 +1,12 @@
+# T8 (D50): estabilidade térmica com o código do sistema. Modo "vazão" (o de maior carga), 3 × 30 min, partida pelo
+# platô ocioso (D38), com a ventoinha. python -m frpi.bench.e1 --config configs/t8_termico.yaml --saida results/T8_<data>
+protocolo: {exp_id: T8, repeticoes: 3, semente: 20261201, W: 29, duracao_s: 1800, T0_c: 99.0, partida: plato, espera_max_s: 1200, spinning: 1, cooler: ativo}
+configuracoes:
+  - id: sistema_vazao_30min
+    modelo: sistema
+    extrator: mbf
+    otimizacoes: O1+O2+O3
+    galeria: ~/tcc-dados/galerias/sistema_mbf_ort_fp32.npz
+    seq: P1E_S2_C1
+    n_quadros: 1200
+    sistema: {modo: vazao}

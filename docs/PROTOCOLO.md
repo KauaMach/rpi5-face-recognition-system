@@ -111,3 +111,11 @@ Uma câmera entrega no máximo 30 quadros/s; o sistema processa mais que isso (s
 | --- | --- | --- | --- |
 | T7a acerto × taxa | notebook | os vídeos do T4 com p = 2, 3 e 6 (p = 1 é o próprio T4): nome certo, nome errado, desconhecido aceito, quadros com o nome certo e tempo até o nome certo (quadros da câmera × 33,3 ms), nos vídeos presentes em todas as taxas | descritivo |
 | T7b energia × taxa | Pi, 5 execuções de 70 s, W = 29, T₀ = 63 °C | o sistema no ritmo da câmera (espera ociosa até o próximo quadro chegar): modo "resposta" a 30, 15, 10 e 5 quadros/s e modo "vazão" a 30; potência média e energia estimadas pelo PMIC, por segundo e por pessoa, e p95 por quadro | taxa recomendada: a menor cujo acerto por trilha (T7a) não caia em relação a 30 quadros/s e cujo tempo até o nome (p95) fique abaixo de 1 s |
+
+## 11. Estabilidade térmica do sistema (T8), fixada antes de rodar (D50)
+
+O E6 (30 min, ventoinha) rodou com o executor de *benchmark* anterior ao sistema. O T8 repete a carga contínua com o código do sistema, no mesmo ambiente do T5, para que a estabilidade e a vazão sejam comparáveis entre si.
+
+| Teste | Onde | O que mede | Critério |
+| --- | --- | --- | --- |
+| T8 carga contínua | Pi, modo "vazão" (o de maior carga), 3 execuções de 30 min, partida pelo platô ocioso (D38), ventoinha | FPS por janela de 10 s, temperatura máxima, frequência mínima, bits de *throttling*, CPU por núcleo e potência estimada pelo PMIC | estável: sem *throttling* novo e FPS dos 5 min finais a ±5% dos 2 min iniciais; FPS dos 2 min iniciais a até 5% do T5 |
