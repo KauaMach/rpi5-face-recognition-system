@@ -119,3 +119,11 @@ O E6 (30 min, ventoinha) rodou com o executor de *benchmark* anterior ao sistema
 | Teste | Onde | O que mede | Critério |
 | --- | --- | --- | --- |
 | T8 carga contínua | Pi, modo "vazão" (o de maior carga), 3 execuções de 30 min, partida pelo platô ocioso (D38), ventoinha | FPS por janela de 10 s, temperatura máxima, frequência mínima, bits de *throttling*, CPU por núcleo e potência estimada pelo PMIC | estável: sem *throttling* novo e FPS dos 5 min finais a ±5% dos 2 min iniciais; FPS dos 2 min iniciais a até 5% do T5 |
+
+## 12. Sensibilidade a quem é cadastrado (T9), fixada antes da análise (D52)
+
+As 25 pessoas da porta 1 foram divididas uma vez só (12 cadastradas e 13 desconhecidas). O T9 mede quanto o resultado do vídeo depende dessa divisão, sem rodar os modelos de novo para cada divisão.
+
+| Teste | Onde | O que mede | Critério |
+| --- | --- | --- | --- |
+| T9 sorteios | notebook (as decisões não dependem da máquina) | cadastro das 25 pessoas pelo próprio sistema (5 quadros de P1E_S1_C1; os 12 do T1 com os mesmos quadros); uma passada nos 69 vídeos guardando os embeddings de cada extração; para 50 sorteios (semente 20261201) de 12 cadastrados entre as 25, galeria = 12 sorteados + os 1.000 distratores do T1, τ = 0,381786, K = 15. Por sorteio: acerto por trilha de cadastrados, trilhas com nome errado e trilhas de desconhecidos aceitas, na decisão final e em qualquer momento da trilha | descritivo (mínimo, mediana e máximo entre os sorteios); a divisão original tem de reproduzir o T4 |

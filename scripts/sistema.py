@@ -119,7 +119,8 @@ def main() -> int:
         except KeyboardInterrupt:
             pass
         cap.release()
-        gravar_csv(eventos, a.saida / "eventos.csv", ["quadro", "trilha", "evento", "id", "escore"])
+        gravar_registro(sessao.resultado(), a.saida)
+        print(f"{n} quadros; registro em {a.saida}")
         return 0
     quadros = ler_video(a.video, a.max_quadros) if a.video else ler_pasta(a.quadros, a.max_quadros)
     res = s.executar(quadros, modo=a.modo)

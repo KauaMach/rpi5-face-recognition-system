@@ -274,12 +274,15 @@ class Sessao:
         self.q = 0
         self._vistas: dict[int, int] = {}
         self._ultima: dict[int, int] = {}
+        self._todas: list[tuple] = []
+        self._dados = {i: s._dados[i] for i in ids if i in s._dados}
 
     def passo(self, img: np.ndarray) -> list[dict]:
         self.lado.caixas = []
         _, recortes, _ = self.lado.processar(self.q, img, None, False)
         self.dec.processar(1, recortes, self.q)
         self.caixas = list(self.lado.caixas)
+        self._todas.extend(self.caixas)
         novos = []
         for _, q, tid, *_ in self.caixas:
             if tid not in self._vistas:
@@ -294,6 +297,11 @@ class Sessao:
             novos.append({"quadro": q, "trilha": tid, "evento": ev, "id": nome, "escore": round(esc, 6)})
         self.q += 1
         return novos
+
+    def resultado(self) -> dict:
+        """Registro da sessão no mesmo formato de `Sistema.executar` (para `gravar_registro`)."""
+        return {"ids": self.ids, "caixas": list(self._todas), "historico": dict(self.dec.historico),
+                "eventos": eventos(self._todas, self.dec.historico, self.ids), "pessoas": dict(self._dados)}
 
 
 def _nome(ident: int, ids: list[str]) -> str:

@@ -32,8 +32,24 @@ def virgula(x, d=1):
     return f"{x:.{d}f}".replace(".", ",")
 
 
+def eixos_com_virgula(fig):
+    """Marcas dos eixos lineares no padrão brasileiro: vírgula decimal e ponto de milhar."""
+    from matplotlib.ticker import FuncFormatter
+
+    def f(v, _):
+        if abs(v - round(v)) < 1e-9:
+            return f"{int(round(v)):,}".replace(",", ".")
+        return f"{v:.2f}".rstrip("0").replace(".", ",")
+    for ax in fig.axes:
+        for eixo, escala in ((ax.xaxis, ax.get_xscale()), (ax.yaxis, ax.get_yscale())):
+            if escala == "linear" and not isinstance(eixo.get_major_formatter(), type(None)) and \
+                    type(eixo.get_major_formatter()).__name__ == "ScalarFormatter":
+                eixo.set_major_formatter(FuncFormatter(f))
+
+
 def salvar(fig, saida: Path, nome: str):
     saida.mkdir(parents=True, exist_ok=True)
+    eixos_com_virgula(fig)
     fig.tight_layout()
     fig.savefig(saida / f"{nome}.pdf"); fig.savefig(saida / f"{nome}.png", dpi=200)
     plt.close(fig)
@@ -68,7 +84,7 @@ def fnir_n(saida):
                                   (("edgeface_xs", 1), PAL[1], "-", "^"), (("edgeface_xs", 5), PAL[1], "--", "v")):
         g = t[(t["extrator"] == ext) & (t["k"] == k)].sort_values("n_galeria")
         ax.errorbar(g["n_galeria"], g["fnir_media"], yerr=g["fnir_desvio"], color=cor, ls=ls, marker=mk, ms=4, capsize=2,
-                    label=f"{NOMES[ext]}, {k} imagem" + ("" if k == 1 else "s"))
+                    label=f"{NOMES[ext]}, {k} " + ("imagem" if k == 1 else "imagens"))
     ax.set_xscale("log"); ax.set_xticks([100, 1000, 5000]); ax.set_xticklabels(["100", "1.000", "5.000"])
     ax.set_xlabel("identidades na galeria (N)"); ax.set_ylabel("FNIR a FPIR de 1%"); ax.legend(fontsize=7.5); ax.set_ylim(0, 0.62)
     salvar(fig, saida, "fnir_n")

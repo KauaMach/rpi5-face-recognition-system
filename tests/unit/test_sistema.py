@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 from frpi.gallery import DESCONHECIDO
-from frpi.sistema import ConfigSistema, Sistema, eventos, maior_rosto, resumo_trilhas
+from frpi.sistema import ConfigSistema, Sistema, eventos, gravar_registro, maior_rosto, resumo_trilhas
 from frpi import vis
 
 T0 = {"det_pre": 1, "det_inf": 1, "det_pos": 1}
@@ -143,6 +143,21 @@ def test_sessao_quadro_a_quadro_igual_ao_executar():
     r = s.executar(_video())
     dec_r = [(e["quadro"], e["trilha"], e["id"]) for e in r["eventos"] if e["evento"] in ("decide", "reconfere", "troca")]
     assert dec == dec_r
+
+
+def test_sessao_grava_o_mesmo_registro_que_o_video(tmp_path):
+    s = sistema(tau=0.5)
+    s.cadastrar("ana", [img(50)], dados={"nome": "Ana"})
+    sess = s.sessao()
+    for q in _video():
+        sess.passo(q)
+    r = s.executar(_video())
+    gravar_registro(sess.resultado(), tmp_path / "cam")
+    gravar_registro(r, tmp_path / "vid")
+    for arq in ("eventos.csv", "caixas.csv", "trilhas.csv", "pessoas.csv"):
+        assert (tmp_path / "cam" / arq).exists()
+    ler = lambda p: [l.split(",")[:5] for l in (p / "trilhas.csv").read_text().splitlines()]  # noqa: E731
+    assert ler(tmp_path / "cam") == ler(tmp_path / "vid")
 
 
 def test_galeria_vazia_recusa_execucao():

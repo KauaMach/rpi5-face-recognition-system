@@ -193,12 +193,14 @@ def figuras(tr: pd.DataFrame, tam: pd.DataFrame, saida: Path):
     saida.mkdir(parents=True, exist_ok=True)
     fig, ax = plt.subplots(figsize=(4.6, 2.9))
     for k, c in enumerate(sorted(tr["cena"].unique())):
-        t = np.sort(pd.to_numeric(tr[(tr["cena"] == c) & (tr["tipo"] == "correto")]["t_ate_nome_ms"], errors="coerce").dropna().values)
+        t = np.sort(pd.to_numeric(tr[(tr["cena"] == c) & (tr["tipo"] == "correto")]["t_ate_nome_ms"], errors="coerce").dropna().values) / 1000
         if len(t):
             ax.step(t, np.arange(1, len(t) + 1) / len(t), where="post", color=pal[k % 4], ls=estilos[k % 4], lw=1.4,
                     label=f"{NOMES_CENA.get(c, c)} ({len(t)})")
-    ax.set_xlabel("tempo até o nome certo (ms, câmera a 30 quadros/s)"); ax.set_ylabel("fração das pessoas")
+    ax.set_xlabel("tempo até o nome certo (s, câmera a 30 quadros/s)"); ax.set_ylabel("fração das trilhas reconhecidas")
     ax.set_xlim(left=0); ax.set_ylim(0, 1.02); ax.legend(fontsize=7.5, loc="lower right")
+    from figuras_sistema import eixos_com_virgula
+    eixos_com_virgula(fig)
     fig.tight_layout(); fig.savefig(saida / "tempo_identificar.pdf"); fig.savefig(saida / "tempo_identificar.png", dpi=200); plt.close(fig)
     fig, ax = plt.subplots(figsize=(4.6, 2.9))
     x = np.arange(len(tam)); base = np.zeros(len(tam))
@@ -211,6 +213,7 @@ def figuras(tr: pd.DataFrame, tam: pd.DataFrame, saida: Path):
     ax.set_xticks(x); ax.set_xticklabels(tam["faixa"]); ax.set_xlabel("largura do rosto no quadro de 640×480")
     ax.set_ylabel("% dos quadros"); ax.set_ylim(0, 112); ax.legend(fontsize=7.5, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.0))
     ax.grid(axis="x", visible=False)
+    eixos_com_virgula(fig)
     fig.tight_layout(); fig.savefig(saida / "por_tamanho.pdf"); fig.savefig(saida / "por_tamanho.png", dpi=200); plt.close(fig)
 
 
