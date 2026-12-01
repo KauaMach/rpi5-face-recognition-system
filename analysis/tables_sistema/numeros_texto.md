@@ -127,6 +127,23 @@ Gerado por `analysis/numeros_texto.py` a partir dos arquivos de resultados.
 | pior sorteio: trilhas aceitas | 16 (2,4%) |
 | (sorteio, desconhecido) com alguma trilha aceita | 2,7% |
 | pares desconhecido>nome dado | 0012>0026, 0026>0012 |
+| **— Limiar τ no vídeo: FNIR; FPIR por trilha, somando os 50 sorteios** | |
+| τ = 0,38 | 0,7%; 0,58% |
+| τ = 0,44 | 1,7%; 0,06% |
+| τ = 0,48 | 3,6%; 0,00% |
+| **— Taxa de detecção (Jesorsky ≤ 0,25), 1.000 anotações, FP32 no ONNX Runtime** | |
+| yunet | 70,7% |
+| yunet_letterbox_l0.9 | 90,4% |
+| yunet_letterbox_l0.5 | 95,6% |
+| scrfd500m | 99,0% |
+| **— Equidade: diferença mulheres − homens, pareada pelos 5 sorteios (limiar global)** | |
+| k = 1, FNIR | 8,4 p.p. (IC95% 7,4 a 9,3) |
+| k = 1, FPIR | 1,1 p.p. (IC95% 0,8 a 1,3) |
+| k = 5, FNIR | 3,5 p.p. (IC95% 2,9 a 4,1) |
+| k = 5, FPIR | 1,0 p.p. (IC95% 0,7 a 1,3) |
+| **— VidTIMIT: vídeos de cadastrados por sessão (corretos de vídeos)** | |
+| sessões posteriores | 132 de 132 |
+| mesma sessão do cadastro | 88 de 88 |
 | **— T10: câmera CSI real filmando um monitor (mediana de 5 execuções de 70 s)** | |
 | FPS; quadros perdidos pela câmera | 30,0; 0 |
 | processamento p50; p95 (ms) | 17,7; 68,8 |

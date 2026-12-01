@@ -210,6 +210,36 @@ def main():
         pares = sorted({x for v in r["aceitos_como"].dropna() for x in str(v).split()})
         L.append(("pares desconhecido>nome dado", ", ".join(pares)))
 
+    # limiar no vídeo, sobre as trilhas e os sorteios do T9 (analysis/tau_video.py)
+    tv = TS / "tau_video.csv"
+    if tv.exists():
+        L.append(("— Limiar τ no vídeo: FNIR; FPIR por trilha, somando os 50 sorteios", ""))
+        for _, r in pd.read_csv(tv).iterrows():
+            if round(r["tau"], 2) in (0.38, 0.44, 0.48):
+                L.append((f"τ = {num(r['tau'], 2)}", f"{pct(r['fnir_trilha'])}; {pct(r['fpir_trilha'], 2)}"))
+
+    # YuNet × SCRFD-500M com a mesma preparação (analysis/deteccao_criterio.py)
+    dc = TS / "deteccao_criterio.csv"
+    if dc.exists():
+        d = pd.read_csv(dc)
+        L.append(("— Taxa de detecção (Jesorsky ≤ 0,25), 1.000 anotações, FP32 no ONNX Runtime", ""))
+        for _, r in d[d["grupo"] == "achado"].iterrows():
+            L.append((r["detector"], pct(r["fracao"])))
+
+    # equidade pareada pelos sorteios (analysis/equidade.py)
+    ep = TS / "equidade_pareada.csv"
+    if ep.exists():
+        L.append(("— Equidade: diferença mulheres − homens, pareada pelos 5 sorteios (limiar global)", ""))
+        for _, r in pd.read_csv(ep).query("regra == 'global'").iterrows():
+            L.append((f"k = {int(r['k'])}, {r['medida'].upper()}", f"{num(100 * r['dif_media'])} p.p. (IC95% {num(100 * r['ic95_lo'])} a {num(100 * r['ic95_hi'])})"))
+
+    # VidTIMIT por sessão (analysis/vidtimit_sessoes.py)
+    vs = TS / "vidtimit_sessoes.csv"
+    if vs.exists():
+        L.append(("— VidTIMIT: vídeos de cadastrados por sessão (corretos de vídeos)", ""))
+        for _, r in pd.read_csv(vs).query("conhecida").iterrows():
+            L.append(("mesma sessão do cadastro" if r["mesma_sessao_do_cadastro"] else "sessões posteriores", f"{int(r['corretos'])} de {int(r['videos'])}"))
+
 
     # T10: câmera real (analysis/camera.py)
     cr = TS / "camera_resumo.csv"

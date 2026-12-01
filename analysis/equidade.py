@@ -62,6 +62,18 @@ def main():
     a.saida.mkdir(parents=True, exist_ok=True)
     r.to_csv(a.saida / "equidade.csv", index=False)
     print(r.round(4).to_string(index=False))
+    # diferença mulheres − homens pareada por sorteio (mesma galeria e mesmas sondas), IC95% pelo t com n − 1 graus
+    from scipy.stats import t as tdist
+    w = d[d["grupo"] != "todos"].pivot_table(index=["k", "regra", "sorteio"], columns="grupo", values=["fnir", "fpir"])
+    par = []
+    for (k, regra), g in w.groupby(level=[0, 1]):
+        for m in ("fnir", "fpir"):
+            dif = (g[(m, "mulheres")] - g[(m, "homens")]).to_numpy()
+            q = tdist.ppf(0.975, len(dif) - 1) * dif.std(ddof=1) / np.sqrt(len(dif))
+            par.append({"k": k, "regra": regra, "medida": m, "sorteios": len(dif), "dif_media": dif.mean(), "ic95_lo": dif.mean() - q,
+                        "ic95_hi": dif.mean() + q, "dif_min": dif.min(), "dif_max": dif.max()})
+    pd.DataFrame(par).to_csv(a.saida / "equidade_pareada.csv", index=False)
+    print(pd.DataFrame(par).round(4).to_string(index=False))
 
 
 if __name__ == "__main__":

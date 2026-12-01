@@ -4,7 +4,9 @@
 Uso: PYTHONPATH=src python analysis/deteccao_criterio.py [--n 1000] [--threads 4]
 
 Mesmas anotações do `scripts/e2_deteccao.py` (n anotações igualmente espaçadas de P1E_S2–S4_C1) e mesma entrada
-640×640. Para cada detector em FP32 no ONNX Runtime, separa os rostos anotados em: achado pelo critério de Jesorsky
+640×640. Variantes: o YuNet como no sistema (quadro esticado para 640×640, limiar de escore 0,9); o YuNet com
+*letterbox* (proporção mantida, como o SCRFD) e limiar 0,9; o YuNet com *letterbox* e limiar 0,5 (o do SCRFD); e o
+SCRFD-500M (letterbox, limiar 0,5). Para cada detector em FP32 no ONNX Runtime, separa os rostos anotados em: achado pelo critério de Jesorsky
 (erro relativo dos olhos ≤ 0,25, o usado no texto); caixa certa com os olhos fora do lugar (alguma caixa contém os
 dois olhos anotados, mas o erro relativo passa de 0,25); e não detectado (nenhuma caixa contém os dois olhos). Relata
 também a distância entre os olhos (px no quadro de 800×600) dos rostos de cada grupo. Grava
@@ -40,12 +42,25 @@ def main():
     for seq, q, ol in anot:
         porq.setdefault((seq, q), []).append(ol)
     linhas = []
-    for nome in ("yunet", "scrfd500m"):
-        det = fabrica.criar(nome, "ort", "fp32", a.threads, entrada=(640, 640))
+    for nome, modelo, letterbox, limiar in (("yunet", "yunet", False, None), ("yunet_letterbox_l0.9", "yunet", True, 0.9),
+                                            ("yunet_letterbox_l0.5", "yunet", True, 0.5), ("scrfd500m", "scrfd500m", False, None)):
+        det = fabrica.criar(modelo, "ort", "fp32", a.threads, entrada=(640, 640))
+        if limiar is not None:
+            det.limiar = limiar
         grupos = {"achado": [], "olhos_fora": [], "nao_detectado": []}
         for (seq, q), ols in porq.items():
             img = cv2.imread(str(ck / "quadros" / seq / f"{q:08d}.jpg"))
-            caixas, _, pontos, _ = det.detectar(img)
+            if letterbox:  # proporção mantida: 800×600 → 640×480, completado até 640×640
+                esc = 640 / max(img.shape[:2])
+                x = np.zeros((640, 640, 3), np.uint8)
+                r = cv2.resize(img, (round(img.shape[1] * esc), round(img.shape[0] * esc)))
+                x[:r.shape[0], :r.shape[1]] = r
+                caixas, _, pontos, _ = det.detectar(x)
+                caixas = np.asarray(caixas, float).copy(); pontos = np.asarray(pontos, float) / esc
+                if len(caixas):
+                    caixas[:, :4] /= esc
+            else:
+                caixas, _, pontos, _ = det.detectar(img)
             for ol in ols:
                 e, d = np.array(ol.esq, float), np.array(ol.dir, float)
                 io = float(np.linalg.norm(d - e))

@@ -71,7 +71,7 @@ def anonimizar(img: np.ndarray, x1, y1, x2, y2, margem: float = 0.15) -> None:
 
 
 def _rotulo(img, texto, x, y, cor):
-    fonte, esc, esp = cv2.FONT_HERSHEY_SIMPLEX, 0.5, 1
+    fonte, esc, esp = cv2.FONT_HERSHEY_SIMPLEX, 0.9, 2
     (tw, th), base = cv2.getTextSize(texto, fonte, esc, esp)
     y0 = max(th + 4, int(y))
     x = max(0, min(int(x), img.shape[1] - tw - 5))  # o rótulo inteiro fica dentro do quadro
