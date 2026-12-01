@@ -1,0 +1,7 @@
+detector,grupo,rostos,fracao,dist_olhos_px_mediana
+yunet,achado,707,0.707,32.2
+yunet,olhos_fora,53,0.053,35.4
+yunet,nao_detectado,240,0.24,27.1
+scrfd500m,achado,990,0.99,31.0
+scrfd500m,olhos_fora,10,0.01,27.9
+scrfd500m,nao_detectado,0,0.0,

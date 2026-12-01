@@ -64,12 +64,14 @@ def componentes_e1(saida):
     fig, ax = plt.subplots(figsize=(6.3, 2.9))
     larg = 0.2
     for j, (mo, pr, rot, cor, hach) in enumerate(variantes):
-        xs, ys = [], []
+        xs, ys, lo, hi = [], [], [], []
         for i, m in enumerate(mods):
             r = t[(t["modelo"] == m) & (t["motor"] == mo) & (t["precisao"] == pr)]
             if not r.empty:
                 xs.append(i + (j - 1.5) * larg); ys.append(float(r["p50_total_ms"].iloc[0]))
-        ax.bar(xs, ys, larg, color=cor, hatch=hach, edgecolor="white", linewidth=0.6, label=rot)
+                lo.append(ys[-1] - float(r["ic95_lo"].iloc[0])); hi.append(float(r["ic95_hi"].iloc[0]) - ys[-1])
+        ax.bar(xs, ys, larg, color=cor, hatch=hach, edgecolor="white", linewidth=0.6, label=rot,
+               yerr=[lo, hi], error_kw=dict(ecolor=TINTA2, elinewidth=0.8, capsize=2))
     ax.set_xticks(range(len(mods))); ax.set_xticklabels([NOMES[m] for m in mods])
     ax.set_ylabel("p50 por chamada (ms)"); ax.legend(ncol=4, fontsize=7.5, loc="upper right"); ax.set_ylim(0, 95)
     ax.grid(axis="x", visible=False)
@@ -159,7 +161,7 @@ def t8_carga(saida):
     sm = pd.concat([pd.read_csv(p) for p in sorted(d.glob("sysmon_*.csv"))])
     sm["t"] = pd.to_datetime(sm["timestamp_utc"], utc=True)
     jan = pd.read_csv(d / "e6_janelas.csv")
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.3, 2.5))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.3, 2.8))
     for k, r in enumerate(ex.itertuples()):
         ini, fim = pd.to_datetime(r.inicio_utc, utc=True), pd.to_datetime(r.fim_utc, utc=True)
         g = sm[(sm["t"] >= ini) & (sm["t"] <= fim)]
@@ -167,11 +169,11 @@ def t8_carga(saida):
         a1.plot((g["t"] - ini).dt.total_seconds() / 60, g["temp_c"].rolling(10, min_periods=1).mean(), **estilo)
         j = jan[jan["run_id"] == r.run_id]
         a2.plot(j["t_rel_s"] / 60, j["fps"].rolling(6, min_periods=1).mean(), **estilo)
-    a1.axhline(80, color=TINTA2, lw=0.8, ls="-."); a1.text(0.5, 80.8, "redução de frequência (80 °C)", fontsize=6.5, color=TINTA2)
+    a1.axhline(80, color=TINTA2, lw=0.8, ls="-."); a1.text(0.5, 81.0, "redução de frequência (80 °C)", fontsize=8.5, color=TINTA2)
     a1.set_xlabel("minutos de carga contínua"); a1.set_ylabel("temperatura (°C)"); a1.set_ylim(50, 85); a1.set_xlim(0, 30)
     a2.set_xlabel("minutos de carga contínua"); a2.set_ylabel("quadros por segundo"); a2.set_ylim(0, 65); a2.set_xlim(0, 30)
-    a1.set_title("(a) temperatura do SoC", fontsize=8); a2.set_title("(b) vazão", fontsize=8)
-    a2.legend(fontsize=7, loc="lower right")
+    a1.set_title("(a) temperatura do SoC", fontsize=10); a2.set_title("(b) vazão", fontsize=10)
+    a2.legend(fontsize=9, loc="lower right")
     salvar(fig, saida, "t8_carga")
 
 
