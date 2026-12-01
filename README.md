@@ -24,6 +24,19 @@ python scripts/sistema.py demo --registro registro/ --video entrada.mp4 --saida 
 
 A configuração fica em `configs/sistema.yaml`; o código em `src/frpi/sistema.py` (cadastro, galeria, execução e eventos) e `src/frpi/vis.py` (sobreposição desenhada depois, a partir do registro). Os testes do sistema (T0 a T3) e seus critérios estão em `docs/PROTOCOLO.md`, seção 8.
 
+## Resultados do sistema no Raspberry Pi 5
+
+Galeria de 1.012 pessoas, τ e K fixos, sem ajuste nos testes (regras em `docs/PROTOCOLO.md`, seções 8–10; energia estimada pelo PMIC):
+
+| Teste | Resultado |
+| --- | --- |
+| Regressão (T0) | 557 trilhas idênticas às da avaliação, campo a campo |
+| Cadastro (T1) | 1.012 pessoas em 7,0 min; 79,5 ms por imagem (p50) |
+| Vídeo, 69 vídeos do ChokePoint (T4) | 532 de 538 trilhas de cadastrados com o nome certo; 0 nome errado; 0 de 679 desconhecidos aceitos; nome em 0,6 s (mediana) |
+| Outra base, VidTIMIT (T6) | 220 de 220 vídeos de cadastrados com o nome certo; 0 de 210 desconhecidos aceitos |
+| Tempo e energia, 30 execuções por modo (T5) | "resposta": 49,3 FPS, p95 39,9 ms; "vazão": 53,9 FPS, p95 83,8 ms; cerca de 9–10 J por pessoa |
+| Ritmo de câmera (T7) | a 30 quadros/s: mesmas decisões, CPU 78% → 49%, potência 5,6 → 3,5 W; abaixo de 30, o acerto por trilha cai 5–6 p.p. |
+
 ## O benchmark que escolheu os componentes
 
 ### O que o benchmark mede
