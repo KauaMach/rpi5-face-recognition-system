@@ -1,0 +1,4 @@
+run_id,config,inicio_utc,fim_utc,temp_inicio_c,throttled_antes,throttled_depois,valida,motivo
+sistema_vazao_30min_r02,sistema_vazao_30min,2026-12-01T01:51:57.247+00:00,2026-12-01T02:22:07.271+00:00,56.20,0x0,0x0,True,
+sistema_vazao_30min_r03,sistema_vazao_30min,2026-12-01T02:42:07.351+00:00,2026-12-01T03:12:17.319+00:00,58.40,0x0,0x0,True,
+sistema_vazao_30min_r01,sistema_vazao_30min,2026-12-01T03:32:17.400+00:00,2026-12-01T04:02:27.390+00:00,59.50,0x0,0x0,True,
