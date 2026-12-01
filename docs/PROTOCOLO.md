@@ -127,3 +127,11 @@ As 25 pessoas da porta 1 foram divididas uma vez só (12 cadastradas e 13 descon
 | Teste | Onde | O que mede | Critério |
 | --- | --- | --- | --- |
 | T9 sorteios | notebook (as decisões não dependem da máquina) | cadastro das 25 pessoas pelo próprio sistema (5 quadros de P1E_S1_C1; os 12 do T1 com os mesmos quadros); uma passada nos 69 vídeos guardando os embeddings de cada extração; para 50 sorteios (semente 20261201) de 12 cadastrados entre as 25, galeria = 12 sorteados + os 1.000 distratores do T1, τ = 0,381786, K = 15. Por sorteio: acerto por trilha de cadastrados, trilhas com nome errado e trilhas de desconhecidos aceitas, na decisão final e em qualquer momento da trilha | descritivo (mínimo, mediana e máximo entre os sorteios); a divisão original tem de reproduzir o T4 |
+
+## 13. Câmera real (T10), fixada antes de rodar (D56)
+
+Os testes anteriores usam quadros já decodificados na memória. O T10 mede o sistema com a câmera CSI do Pi 5 (IMX219, Camera Module v2), lida pelo `rpicam-vid` (YUV420, 640×480, 30 quadros/s, campo inteiro do sensor), filmando um monitor que toca, em repetição, o trecho de 1.200 quadros de P1E_S2_C1 (o mesmo do T5 e do T7b). Sem pessoas reais diante da câmera.
+
+| Teste | Onde | O que mede | Critério |
+| --- | --- | --- | --- |
+| T10 câmera real | Pi, modo "resposta" (sessão quadro a quadro), 5 execuções de 70 s, W = 29, T₀ = 63 °C, ventoinha | FPS processado, quadros perdidos pela câmera (carimbos do `rpicam-vid`), tempo por quadro de leitura, conversão e processamento (p50, p95), fração de quadros acima de 33,3 ms, CPU, potência estimada pelo PMIC e temperatura | o sistema acompanha a câmera (RNF2) se processar em média 30 quadros/s ± 5% sem perder quadros por atraso; compara-se com o T7b (vídeo em memória, no ritmo de 30 quadros/s). O acerto não é medido (a câmera filma uma tela) |
