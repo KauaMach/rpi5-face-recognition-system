@@ -87,12 +87,34 @@ Gerado por `analysis/numeros_texto.py` a partir dos arquivos de resultados.
 | quadros com o nome certo, rosto 40–60 px | 92,3% |
 | quadros com o nome certo, rosto 60–80 px | 97,8% |
 | quadros com o nome certo, rosto ≥ 80 px | 100,0% |
+| **— T4 sem os 3 vídeos de desenvolvimento (P1E S2–S4 C1)** | |
+| vídeos / trilhas | 66 / 1669 |
+| cadastrados com o nome certo | 494 de 500 (98,8%; IC95% inf. 97,4%) |
+| nome errado | 0 |
+| desconhecidos aceitos | 0 de 640 (IC95% sup. 0,57%) |
+| **— Pessoa cadastrada por vídeo (independe da fragmentação e da anotação parcial)** | |
+| aparições de cadastrados com o nome certo em alguma trilha | 528 de 532 (99,2%) |
+| trilhas sem anotação decididas "desconhecido" | 519 |
+| **— Desconhecidos por pessoa (nenhum aceito)** | |
+| ChokePoint: 17 pessoas, limite superior unilateral de 95% | 16,2% |
+| VidTIMIT: 21 pessoas, limite superior unilateral de 95% | 13,3% |
+| as duas bases: 38 pessoas, limite superior unilateral de 95% | 7,6% |
+| FPS por vídeo no T4: mín., mediana, máx. | 37,4, 53,3, 56,5 |
 | **— T7b: ritmo da câmera (mediana das execuções)** | |
-| ritmo_resposta_p1: CPU, potência (W) | 49%, 3,5 |
-| ritmo_resposta_p2: CPU, potência (W) | 27%, 3,0 |
-| ritmo_resposta_p3: CPU, potência (W) | 22%, 2,9 |
-| ritmo_resposta_p6: CPU, potência (W) | 20%, 4,3 |
-| ritmo_vazao_p1: CPU, potência (W) | 38%, 3,4 |
-| sistema_resposta: CPU, potência (W) | 78%, 5,6 |
-| sistema_vazao: CPU, potência (W) | 66%, 5,5 |
+| ritmo_resposta_p1: CPU, potência (W) | 49%, 3,55 (3,23–5,67) |
+| ritmo_resposta_p2: CPU, potência (W) | 27%, 3,02 (3,00–5,86) |
+| ritmo_resposta_p3: CPU, potência (W) | 22%, 2,94 (2,93–3,50) |
+| ritmo_resposta_p6: CPU, potência (W) | 20%, 4,32 (2,95–5,03) |
+| ritmo_vazao_p1: CPU, potência (W) | 38%, 3,35 (3,05–5,50) |
+| sistema_resposta: CPU, potência (W) | 78%, 5,57 (5,31–5,86) |
+| sistema_vazao: CPU, potência (W) | 66%, 5,47 (5,19–5,64) |
 | redução de potência: ritmo 30 × sem limite | 36% |
+| **— Equidade (CelebA, N = 1.000, MBF FP32)** | |
+| k=1, global, FNIR: homens × mulheres; diferença (IC95%) | 7,64% × 16,02%; 8,38 p.p. (6,70 a 10,06) |
+| k=1, global, FPIR: homens × mulheres; diferença (IC95%) | 0,40% × 1,46%; 1,06 p.p. (0,90 a 1,21) |
+| k=1, por grupo, FNIR: homens × mulheres; diferença (IC95%) | 5,95% × 17,17%; 11,22 p.p. (9,58 a 12,86) |
+| k=1, por grupo, FPIR: homens × mulheres; diferença (IC95%) | 0,82% × 1,13%; 0,31 p.p. (0,27 a 0,35) |
+| k=5, global, FNIR: homens × mulheres; diferença (IC95%) | 2,28% × 5,79%; 3,51 p.p. (2,75 a 4,26) |
+| k=5, global, FPIR: homens × mulheres; diferença (IC95%) | 0,42% × 1,44%; 1,01 p.p. (0,85 a 1,18) |
+| k=5, por grupo, FNIR: homens × mulheres; diferença (IC95%) | 1,94% × 6,08%; 4,14 p.p. (3,37 a 4,91) |
+| k=5, por grupo, FPIR: homens × mulheres; diferença (IC95%) | 0,87% × 1,09%; 0,22 p.p. (0,19 a 0,25) |

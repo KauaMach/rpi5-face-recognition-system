@@ -9,16 +9,21 @@ decimal; energia por quadro em mJ inteiros; J por pessoa com uma casa; taxas em 
 """
 import argparse
 import csv
+import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy.stats import beta
 
+from frpi.config import caminhos
+from frpi.io.chokepoint import ler_groundtruth
+
 R = Path("results")
 T = Path("analysis/tables")
 TS = Path("analysis/tables_sistema")
 REC = TS / "reconhecimento"
+DEV = {"P1E_S2_C1", "P1E_S3_C1", "P1E_S4_C1"}  # vídeos usados nas escolhas de detector, O1, K e otimizações
 
 
 def cp(k, n, a=0.05):
@@ -130,12 +135,63 @@ def main():
         for _, r in pq.iterrows():
             L.append((f"quadros com o nome certo, rosto {r.iloc[0]}", pct(float(r["nome_certo"]))))
 
+
+    # Desenvolvimento × teste: as escolhas de detector, O1, K e otimizações usaram P1E S2–S4 da câmera C1
+    L.append(("— T4 sem os 3 vídeos de desenvolvimento (P1E S2–S4 C1)", ""))
+    ho = t[~t["seq"].isin(DEV)]
+    hk, hu = ho[ho["conhecida"] == True], ho[ho["conhecida"] == False]  # noqa: E712
+    hc = int((hk["tipo"] == "correto").sum())
+    L += [("vídeos / trilhas", f"{ho['seq'].nunique()} / {len(ho)}"),
+          ("cadastrados com o nome certo", f"{hc} de {len(hk)} ({pct(hc / len(hk))}; IC95% inf. {pct(cp(hc, len(hk))[0])})"),
+          ("nome errado", str(int((hk["tipo"] == "nome_errado").sum()))),
+          ("desconhecidos aceitos", f"{int((hu['tipo'] == 'falso_positivo').sum())} de {len(hu)} (IC95% sup. {pct(cp(0, len(hu))[1], 2)})")]
+
+    # Pessoa por vídeo: a pessoa cadastrada anotada no vídeo recebeu o nome certo em alguma trilha? (robusto a fragmentos)
+    L.append(("— Pessoa cadastrada por vídeo (independe da fragmentação e da anotação parcial)", ""))
+    conh = set(json.loads(Path("configs/splits/chokepoint.json").read_text())["conhecidas"])
+    gd = caminhos()["dados"] / "chokepoint" / "ex" / "groundtruth"
+    pv = []
+    for seq, g in t.groupby("seq"):
+        gt = ler_groundtruth(gd / f"{seq}.xml")
+        nomes = set(g["decisao_final"])
+        for p_ in {o.pessoa for v in gt.values() for o in v} & conh:
+            pv.append(f"ck_{p_}" in nomes)
+    L.append(("aparições de cadastrados com o nome certo em alguma trilha", f"{sum(pv)} de {len(pv)} ({pct(sum(pv) / len(pv))})"))
+    nr = t[(t["tipo"] == "sem_anotacao") & (t["decisao_final"] == "desconhecido")]
+    L.append(("trilhas sem anotação decididas \"desconhecido\"", str(len(nr))))
+
+    # Limites por pessoa para desconhecidos (unilateral de 95%: 1 − 0,05^(1/n))
+    L.append(("— Desconhecidos por pessoa (nenhum aceito)", ""))
+    for rot, n_ in (("ChokePoint", int(u["pessoa"].nunique())), ("VidTIMIT", 21), ("as duas bases", int(u["pessoa"].nunique()) + 21)):
+        L.append((f"{rot}: {n_} pessoas, limite superior unilateral de 95%", pct(1 - 0.05 ** (1 / n_))))
+
+    # FPS por vídeo no T4
+    ex = pd.read_csv(REC / "execucoes.csv")
+    ex = ex[ex["passo"] == 1]
+    L.append(("FPS por vídeo no T4: mín., mediana, máx.", ", ".join(num(v) for v in (ex["fps"].min(), ex["fps"].median(), ex["fps"].max()))))
+
     # T7b: ritmo
     L.append(("— T7b: ritmo da câmera (mediana das execuções)", ""))
     ri = pd.read_csv(TS / "ritmo.csv").set_index("config")
     for cfg in ri.index:
-        L.append((f"{cfg}: CPU, potência (W)", f"{num(ri.loc[cfg, 'cpu_pct'], 0)}%, {num(ri.loc[cfg, 'pmic_w'])}"))
+        L.append((f"{cfg}: CPU, potência (W)", f"{num(ri.loc[cfg, 'cpu_pct'], 0)}%, {num(ri.loc[cfg, 'pmic_w'], 2)} ({num(ri.loc[cfg, 'pmic_w_min'], 2)}–{num(ri.loc[cfg, 'pmic_w_max'], 2)})"))
     L.append(("redução de potência: ritmo 30 × sem limite", pct(1 - ri.loc["ritmo_resposta_p1", "pmic_w"] / ri.loc["sistema_resposta", "pmic_w"], 0)))
+
+
+    # Equidade no ponto de operação (k = 5, limiar global), média ± desvio de 5 sorteios; IC95% da diferença por t de Welch
+    from scipy.stats import t as tdist
+    L.append(("— Equidade (CelebA, N = 1.000, MBF FP32)", ""))
+    eqd = pd.read_csv(TS / "equidade.csv")
+    for k_ in (1, 5):
+        for regra in ("global", "por grupo"):
+            e = eqd[(eqd["k"] == k_) & (eqd["regra"] == regra)].set_index("grupo")
+            for m in ("fnir", "fpir"):
+                h, w = e.loc["homens"], e.loc["mulheres"]
+                dif = w[m] - h[m]
+                se = np.sqrt(h[f"{m}_dp"] ** 2 / 5 + w[f"{m}_dp"] ** 2 / 5)
+                q = tdist.ppf(0.975, 8)
+                L.append((f"k={k_}, {regra}, {m.upper()}: homens × mulheres; diferença (IC95%)",
+                          f"{pct(h[m], 2)} × {pct(w[m], 2)}; {num(100 * dif, 2)} p.p. ({num(100 * (dif - q * se), 2)} a {num(100 * (dif + q * se), 2)})"))
 
     # T8: estabilidade térmica
     t8 = sorted(R.glob("T8_*"))

@@ -132,11 +132,38 @@ def e6_temperatura(saida):
     salvar(fig, saida, "e6_temperatura")
 
 
+def t8_carga(saida):
+    """T8 (D50): 30 min contínuos no modo "vazão" com o código do sistema: (a) temperatura do SoC; (b) FPS por janela de 10 s."""
+    ds = sorted(Path("results").glob("T8_*"))
+    if not ds or not (ds[-1] / "e6_janelas.csv").exists():
+        print("sem T8 analisado; rode scripts/analise_e6.py results/T8_<data>")
+        return
+    d = ds[-1]
+    ex = pd.read_csv(d / "execucoes.csv")
+    sm = pd.concat([pd.read_csv(p) for p in sorted(d.glob("sysmon_*.csv"))])
+    sm["t"] = pd.to_datetime(sm["timestamp_utc"], utc=True)
+    jan = pd.read_csv(d / "e6_janelas.csv")
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.3, 2.5))
+    for k, r in enumerate(ex.itertuples()):
+        ini, fim = pd.to_datetime(r.inicio_utc, utc=True), pd.to_datetime(r.fim_utc, utc=True)
+        g = sm[(sm["t"] >= ini) & (sm["t"] <= fim)]
+        estilo = dict(color=PAL[k], lw=1.1, ls=("-", "--", ":")[k], label=f"execução {k + 1}")
+        a1.plot((g["t"] - ini).dt.total_seconds() / 60, g["temp_c"].rolling(10, min_periods=1).mean(), **estilo)
+        j = jan[jan["run_id"] == r.run_id]
+        a2.plot(j["t_rel_s"] / 60, j["fps"].rolling(6, min_periods=1).mean(), **estilo)
+    a1.axhline(80, color=TINTA2, lw=0.8, ls="-."); a1.text(0.5, 80.8, "redução de frequência (80 °C)", fontsize=6.5, color=TINTA2)
+    a1.set_xlabel("minutos de carga contínua"); a1.set_ylabel("temperatura (°C)"); a1.set_ylim(50, 85); a1.set_xlim(0, 30)
+    a2.set_xlabel("minutos de carga contínua"); a2.set_ylabel("quadros por segundo"); a2.set_ylim(0, 65); a2.set_xlim(0, 30)
+    a1.set_title("(a) temperatura do SoC", fontsize=8); a2.set_title("(b) vazão", fontsize=8)
+    a2.legend(fontsize=7, loc="lower right")
+    salvar(fig, saida, "t8_carga")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--saida", type=Path, default=Path("analysis/figures_sistema"))
     a = ap.parse_args()
-    for f in (componentes_e1, fnir_n, etapas, ablacao, e6_temperatura):
+    for f in (componentes_e1, fnir_n, etapas, ablacao, e6_temperatura, t8_carga):
         f(a.saida)
         print("ok", f.__name__)
 
