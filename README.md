@@ -35,7 +35,9 @@ Galeria de 1.012 pessoas, τ e K fixos, sem ajuste nos testes (regras em `docs/P
 | Vídeo, 69 vídeos do ChokePoint (T4) | 532 de 538 trilhas de cadastrados com o nome certo; 0 nome errado; 0 de 679 desconhecidos aceitos; nome em 0,6 s (mediana) |
 | Outra base, VidTIMIT (T6) | 220 de 220 vídeos de cadastrados com o nome certo; 0 de 210 desconhecidos aceitos |
 | Tempo e energia, 30 execuções por modo (T5) | "resposta": 49,3 FPS, p95 39,9 ms; "vazão": 53,9 FPS, p95 83,8 ms; cerca de 9–10 J por pessoa |
-| Ritmo de câmera (T7) | a 30 quadros/s: mesmas decisões, CPU 78% → 49%, potência 5,6 → 3,5 W; abaixo de 30, o acerto por trilha cai 5–6 p.p. |
+| Ritmo de câmera (T7) | a 30 quadros/s: mesmas decisões, CPU 78% → 49%, potência estimada 5,57 → 3,55 W; abaixo de 30, o acerto por trilha cai 5–6 p.p. |
+| Carga contínua (T8) | 3 × 30 min no modo "vazão": 54,5–55,1 FPS, máx. 74,3 °C, 2.400 MHz, sem *throttling* |
+| Sorteios de cadastrados (T9) | 50 sorteios de 12 entre 25 pessoas: nome errado 0 em todos; 0,55% das trilhas de desconhecidos aceitas, todas de um par de pessoas parecidas |
 
 ## O benchmark que escolheu os componentes
 

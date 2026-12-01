@@ -170,4 +170,10 @@ python scripts/t7_taxa.py --saida results/T7a_<data>         # acerto com 15, 10
 python analysis/reconhecimento.py results/T4_<data> results/T4c_<data> results/T7a_<data> --saida analysis/tables_sistema/taxa
 python analysis/video.py results/T7b_<data> --saida analysis/tables_sistema/video_t7b
 python analysis/equidade.py                                  # limiar global × por grupo (CelebA)
+# no Pi: setsid nohup bash scripts/fila11_pi.sh <data> &     # T8 (carga contínua, 3 × 30 min)
+python scripts/analise_e6.py results/T8_<data>               # estabilidade (FPS por janela, temperatura, frequência)
+python scripts/t9_sorteios.py --saida results/T9_<data>      # T9: uma passada guardando os embeddings (notebook)
+python analysis/sorteios.py results/T9_<data> --n 50         # T9: 50 sorteios de quem é cadastrado
+python analysis/sem_anotacao.py results/T4_<data> results/T4c_<data>   # pior caso das trilhas sem anotação
+python analysis/numeros_texto.py                             # números citados no texto
 ```
