@@ -67,6 +67,7 @@ def main():
         G = np.vstack([np.stack([T25[p] for p in cad12]), dist])  # índices 0–11: cadastrados
         conh = set(cad12)
         nk = ok = errado_final = errado_qq = nu = aceito_final = aceito_qq = 0
+        aceitos, desc_pessoas = set(), set()
         for p, acum in trilhas:
             s = acum @ G.T
             i1 = s.argmax(axis=1)
@@ -80,11 +81,16 @@ def main():
                 errado_qq += bool(np.any((dec != alvo) & (dec != -1)))
             else:
                 nu += 1
+                desc_pessoas.add(p)
+                if dec[-1] != -1:
+                    aceitos.add(f"{p}>{cad12[dec[-1]] if dec[-1] < 12 else 'celeba'}")
                 aceito_final += dec[-1] != -1
                 aceito_qq += bool(np.any(dec != -1))
         linhas.append({"sorteio": j, "original": j == 0, "cadastrados": " ".join(cad12), "trilhas_cadastrados": nk,
                        "nome_certo": ok, "acerto": ok / nk, "nome_errado_final": errado_final, "nome_errado_qualquer": errado_qq,
-                       "trilhas_desconhecidos": nu, "aceitos_final": aceito_final, "aceitos_qualquer": aceito_qq})
+                       "trilhas_desconhecidos": nu, "aceitos_final": aceito_final, "aceitos_qualquer": aceito_qq,
+                       "pessoas_desconhecidas": len(desc_pessoas), "pessoas_aceitas": len({a.split(">")[0] for a in aceitos}),
+                       "aceitos_como": " ".join(sorted(aceitos))})
     d = pd.DataFrame(linhas)
     a.saida.mkdir(parents=True, exist_ok=True)
     d.to_csv(a.saida / "sorteios.csv", index=False)
@@ -92,6 +98,9 @@ def main():
     r = d[~d["original"]]
     for c in ("acerto", "nome_errado_final", "nome_errado_qualquer", "aceitos_final", "aceitos_qualquer", "trilhas_desconhecidos"):
         print(f"{c}: mín. {r[c].min():.4g}; mediana {r[c].median():.4g}; máx. {r[c].max():.4g}")
+    fpir = r["aceitos_final"].sum() / r["trilhas_desconhecidos"].sum()
+    fpp = r["pessoas_aceitas"].sum() / r["pessoas_desconhecidas"].sum()
+    print(f"FPIR por trilha, somando os sorteios: {fpir:.4f}; fração de (sorteio, desconhecido) com alguma trilha aceita: {fpp:.4f}")
     print(f"sorteios com algum nome errado (final): {(r['nome_errado_final'] > 0).sum()} de {len(r)}; "
           f"com algum desconhecido aceito (final): {(r['aceitos_final'] > 0).sum()} de {len(r)}")
 

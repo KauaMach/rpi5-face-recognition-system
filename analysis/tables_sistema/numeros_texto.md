@@ -118,6 +118,15 @@ Gerado por `analysis/numeros_texto.py` a partir dos arquivos de resultados.
 | k=5, global, FPIR: homens × mulheres; diferença (IC95%) | 0,42% × 1,44%; 1,01 p.p. (0,85 a 1,18) |
 | k=5, por grupo, FNIR: homens × mulheres; diferença (IC95%) | 1,94% × 6,08%; 4,14 p.p. (3,37 a 4,91) |
 | k=5, por grupo, FPIR: homens × mulheres; diferença (IC95%) | 0,87% × 1,09%; 0,22 p.p. (0,19 a 0,25) |
+| **— T9: 50 sorteios de 12 cadastrados entre 25 (notebook)** | |
+| divisão original no notebook: nome certo; desconhecidos aceitos | 531 de 539; 0 de 679 |
+| acerto por trilha: mín., mediana, máx. | 98,7%, 99,3%, 100,0% |
+| sorteios com nome errado (final; qualquer momento) | 0; 0 de 50 |
+| sorteios com algum desconhecido aceito | 23 de 50 |
+| desconhecidos aceitos por trilha, somando os sorteios | 0,55% |
+| pior sorteio: trilhas aceitas | 16 (2,4%) |
+| (sorteio, desconhecido) com alguma trilha aceita | 2,7% |
+| pares desconhecido>nome dado | 0012>0026, 0026>0012 |
 | **— T8: 30 min contínuos (modo vazão)** | |
 | r01 | partida 59,5 °C; FPS 2 min 55,0 → 5 min finais 55,1 (0,2%); máx. 71,0 °C; freq. mín. 2.400 MHz; throttling novo False; 5,55 W |
 | r02 | partida 56,2 °C; FPS 2 min 54,5 → 5 min finais 54,6 (0,1%); máx. 74,3 °C; freq. mín. 2.400 MHz; throttling novo False; 5,57 W |

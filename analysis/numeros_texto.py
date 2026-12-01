@@ -193,6 +193,23 @@ def main():
                 L.append((f"k={k_}, {regra}, {m.upper()}: homens × mulheres; diferença (IC95%)",
                           f"{pct(h[m], 2)} × {pct(w[m], 2)}; {num(100 * dif, 2)} p.p. ({num(100 * (dif - q * se), 2)} a {num(100 * (dif + q * se), 2)})"))
 
+
+    # T9: sorteios de quem é cadastrado (analysis/sorteios.py)
+    so = TS / "sorteios.csv"
+    if so.exists():
+        d = pd.read_csv(so)
+        o, r = d[d["original"]].iloc[0], d[~d["original"]]
+        L.append((f"— T9: {len(r)} sorteios de 12 cadastrados entre 25 (notebook)", ""))
+        L.append(("divisão original no notebook: nome certo; desconhecidos aceitos", f"{int(o['nome_certo'])} de {int(o['trilhas_cadastrados'])}; {int(o['aceitos_final'])} de {int(o['trilhas_desconhecidos'])}"))
+        L.append(("acerto por trilha: mín., mediana, máx.", f"{pct(r['acerto'].min())}, {pct(r['acerto'].median())}, {pct(r['acerto'].max())}"))
+        L.append(("sorteios com nome errado (final; qualquer momento)", f"{int((r['nome_errado_final'] > 0).sum())}; {int((r['nome_errado_qualquer'] > 0).sum())} de {len(r)}"))
+        L.append(("sorteios com algum desconhecido aceito", f"{int((r['aceitos_final'] > 0).sum())} de {len(r)}"))
+        L.append(("desconhecidos aceitos por trilha, somando os sorteios", pct(r["aceitos_final"].sum() / r["trilhas_desconhecidos"].sum(), 2)))
+        L.append(("pior sorteio: trilhas aceitas", f"{int(r['aceitos_final'].max())} ({pct(r['aceitos_final'].max() / r.loc[r['aceitos_final'].idxmax(), 'trilhas_desconhecidos'])})"))
+        L.append(("(sorteio, desconhecido) com alguma trilha aceita", pct(r["pessoas_aceitas"].sum() / r["pessoas_desconhecidas"].sum())))
+        pares = sorted({x for v in r["aceitos_como"].dropna() for x in str(v).split()})
+        L.append(("pares desconhecido>nome dado", ", ".join(pares)))
+
     # T8: estabilidade térmica
     t8 = sorted(R.glob("T8_*"))
     if t8 and (t8[-1] / "e6_resumo.csv").exists():
