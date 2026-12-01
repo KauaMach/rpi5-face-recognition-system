@@ -197,14 +197,14 @@ def figuras(tr: pd.DataFrame, tam: pd.DataFrame, saida: Path):
         if len(t):
             ax.step(t, np.arange(1, len(t) + 1) / len(t), where="post", color=pal[k % 4], ls=estilos[k % 4], lw=1.4,
                     label=f"{NOMES_CENA.get(c, c)} ({len(t)})")
-    ax.set_xlabel("tempo até o nome certo (s, câmera a 30 quadros/s)"); ax.set_ylabel("fração das trilhas reconhecidas")
+    ax.set_xlabel("tempo até a identificação correta (s, câmera a 30 quadros/s)"); ax.set_ylabel("fração das trilhas reconhecidas")
     ax.set_xlim(left=0); ax.set_ylim(0, 1.02); ax.legend(fontsize=7.5, loc="lower right")
     from figuras_sistema import eixos_com_virgula
     eixos_com_virgula(fig)
     fig.tight_layout(); fig.savefig(saida / "tempo_identificar.pdf"); fig.savefig(saida / "tempo_identificar.png", dpi=200); plt.close(fig)
     fig, ax = plt.subplots(figsize=(4.6, 2.9))
     x = np.arange(len(tam)); base = np.zeros(len(tam))
-    for col, rot, cor, hach in (("nome_certo", "nome certo", "#257de0", ""), ("desconhecido", "\"desconhecido\"", "#bdbdbd", "//"),
+    for col, rot, cor, hach in (("nome_certo", "nome correto", "#257de0", ""), ("desconhecido", "\"desconhecido\"", "#bdbdbd", "//"),
                                 ("nome_errado", "nome errado", "#f47230", "xx")):
         val = tam[col].fillna(0).values * 100
         ax.bar(x, val, 0.6, bottom=base, color=cor, hatch=hach, edgecolor="white", label=rot); base += val
