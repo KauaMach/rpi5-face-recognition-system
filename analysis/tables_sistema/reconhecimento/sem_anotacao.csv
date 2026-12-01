@@ -1,0 +1,14 @@
+run,trilha,nome_dado,quadros_trilha,dist_anotacao_quadros,conferida,quadros_anotados_video,quadros_video
+t4_P2E_S1_C1_1_r01,0,ck_0014,9,,False,185,2166
+t4_P2E_S1_C1_1_r01,14,ck_0016,12,,False,185,2166
+t4_P2E_S2_C1_1_r01,19,ck_0012,12,,False,1049,2178
+t4_P2E_S3_C2_1_r01,11,ck_0016,30,46.0,True,1477,4138
+t4_P2E_S3_C2_1_r01,21,ck_0012,28,36.0,True,1477,4138
+t4_P2E_S3_C3_1_r01,14,ck_0016,17,50.0,True,864,4138
+t4_P2E_S3_C3_1_r01,32,ck_0012,6,4.0,True,864,4138
+t4_P2E_S3_C3_2_r01,6,ck_0015,18,21.0,True,168,871
+t4_P2E_S4_C2_1_r01,3,ck_0016,18,63.0,True,1724,3951
+t4_P2E_S4_C2_2_r01,3,ck_0015,16,43.0,True,353,801
+t4_P2E_S4_C3_1_r01,34,ck_0012,4,0.0,True,1227,3951
+t4_P2L_S1_C1_1_r01,3,ck_0016,19,0.0,True,1882,3991
+t4_P1E_S2_C3_r01,8,ck_0019,2,1.0,True,836,2369

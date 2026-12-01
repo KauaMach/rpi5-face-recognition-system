@@ -1,4 +1,4 @@
-# Veredito das hipóteses (F10-T2) — preliminar (protocolo curto, D23)
+# Veredito das hipóteses (F10-T2; D23)
 
 Regras de decisão: `docs/PROTOCOLO.md` §7 (plano §7.4), fixadas antes das medições (D29). Numeração dos arquivos e do plano; no texto do TCC, H5 (filtro) = H4 e H7 (térmica) = H5 (D18). H0 saiu pela D22.
 

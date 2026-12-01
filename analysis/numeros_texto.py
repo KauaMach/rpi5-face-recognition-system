@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Gera, a partir dos arquivos de resultados, os números citados no texto (uma fonte única para conferência).
+
+Uso: PYTHONPATH=src python analysis/numeros_texto.py [--saida analysis/tables_sistema/numeros_texto.md]
+
+Lê as tabelas já geradas por analysis/gerar_tudo.py, analysis/sistema.py, analysis/reconhecimento.py, analysis/ritmo.py,
+analysis/sem_anotacao.py e scripts/analise_e6.py (T8). Regra de arredondamento do texto: FPS, ms, W e s com uma casa
+decimal; energia por quadro em mJ inteiros; J por pessoa com uma casa; taxas em % com uma casa; FNIR com três casas.
+"""
+import argparse
+import csv
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.stats import beta
+
+R = Path("results")
+T = Path("analysis/tables")
+TS = Path("analysis/tables_sistema")
+REC = TS / "reconhecimento"
+
+
+def cp(k, n, a=0.05):
+    lo = 0.0 if k == 0 else float(beta.ppf(a / 2, k, n - k + 1))
+    hi = 1.0 if k == n else float(beta.ppf(1 - a / 2, k + 1, n - k))
+    return lo, hi
+
+
+def pct(x, c=1):
+    return f"{100 * x:.{c}f}".replace(".", ",") + "%"
+
+
+def num(x, c=1):
+    return f"{x:,.{c}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def video(linhas, tab, cfg):
+    d = pd.read_csv(tab).set_index("config").loc[cfg]
+    for nome, rot in [("fps", "FPS"), ("p50_quadro_ms", "p50 (ms)"), ("p95_quadro_ms", "p95 (ms)"), ("p_media_w", "potência (W)")]:
+        linhas.append((f"{cfg}: {rot}", num(d[nome])))
+    linhas.append((f"{cfg}: energia por quadro (mJ)", num(1000 * d["j_quadro"], 0)))
+    linhas.append((f"{cfg}: J/pessoa", num(d["j_pessoa"])))
+    return d
+
+
+def tempos_em_cena(t):
+    regs = {r.name: r for d in sorted(R.glob("T4*_2026*")) for r in (d / "registro").iterdir() if r.is_dir()}
+    fim = {}
+    for run in t["run"].unique():
+        with open(regs[run] / "caixas.csv", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["volta"] == "1":
+                    fim[(run, int(r["trilha"]))] = int(r["quadro"])
+    t = t.copy()
+    t["q_fim"] = [fim[(a, b)] for a, b in zip(t["run"], t["trilha"])]
+    return t
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--saida", type=Path, default=TS / "numeros_texto.md")
+    a = ap.parse_args()
+    L = []
+
+    # Decisão 2 (E4, E5) e referência
+    L.append(("— Decisão 2 (E5, 5 execuções; referência do E4)", ""))
+    base = "scrfd500m_ncnn_int8+mbf_ort_fp32"
+    e5 = {o: video(L, T / "tab_video_E5_20261129.csv", f"{base}_{o}") for o in ("nenhuma", "O1", "O1O2", "O1O2O3")}
+    ref = video(L, T / "tab_video_E4_20261129.csv", "scrfd500m_ort_fp32+mbf_ort_fp32")
+    L.append(("ganho de FPS: referência → componentes", pct(e5["nenhuma"]["fps"] / ref["fps"] - 1)))
+    L.append(("ganho de FPS: O1", pct(e5["O1"]["fps"] / e5["nenhuma"]["fps"] - 1)))
+    L.append(("ganho de FPS: O2 (vezes)", num(e5["O1O2"]["fps"] / e5["O1"]["fps"], 2)))
+    L.append(("ganho de FPS: O3", pct(e5["O1O2O3"]["fps"] / e5["O1O2"]["fps"] - 1)))
+    L.append(("vazão × referência: FPS (vezes)", num(e5["O1O2O3"]["fps"] / ref["fps"], 2)))
+    L.append(("vazão × referência: energia por quadro (vezes menos)", num(ref["j_quadro"] / e5["O1O2O3"]["j_quadro"], 2)))
+    L.append(("p95 vazão / p95 resposta", num(e5["O1O2O3"]["p95_quadro_ms"] / e5["O1O2"]["p95_quadro_ms"], 2)))
+
+    # Sistema: T5 e comparação com o E5 (modo gráfico × console)
+    L.append(("— Sistema: T5 (30 execuções por modo)", ""))
+    t5 = {m: video(L, TS / "video_t5" / "tab_video_T5_20261130.csv", f"sistema_{m}") for m in ("resposta", "vazao")}
+    for m, o in (("resposta", "O1O2"), ("vazao", "O1O2O3")):
+        L.append((f"T5 × E5 ({m}): FPS", pct(t5[m]["fps"] / e5[o]["fps"] - 1)))
+        L.append((f"T5 × E5 ({m}): energia por quadro", pct(t5[m]["j_quadro"] / e5[o]["j_quadro"] - 1)))
+
+    # T4: reconhecimento em vídeo
+    L.append(("— T4: reconhecimento nos vídeos do ChokePoint", ""))
+    t = pd.read_csv(REC / "trilhas.csv", dtype={"pessoa": str})
+    t = t[t["passo"] == 1]
+    k, u = t[t["conhecida"] == True], t[t["conhecida"] == False]  # noqa: E712
+    nc, nk = int((k["tipo"] == "correto").sum()), len(k)
+    L += [("vídeos", str(t["seq"].nunique())), ("trilhas", str(len(t))), ("trilhas de cadastrados", str(nk)),
+          ("com o nome certo", f"{nc} ({pct(nc / nk)}; IC95% inf. {pct(cp(nc, nk)[0])})"),
+          ("nome errado", str(int((k["tipo"] == "nome_errado").sum()))),
+          ("trilhas de desconhecidos", str(len(u))), ("desconhecidos aceitos", f"{int((u['tipo'] == 'falso_positivo').sum())} (IC95% sup. {pct(cp(0, len(u))[1], 2)})"),
+          ("trilhas sem anotação", str(int((t["tipo"] == "sem_anotacao").sum()))),
+          ("pessoas cadastradas / desconhecidas distintas", f"{k['pessoa'].nunique()} / {u['pessoa'].nunique()}")]
+    rng = np.random.default_rng(20261201)
+    ids = k["pessoa"].unique()
+    g = {p: (k[k["pessoa"] == p]["tipo"] == "correto").to_numpy() for p in ids}
+    bs = [np.concatenate([g[p] for p in rng.choice(ids, len(ids))]).mean() for _ in range(10000)]
+    L.append(("acerto por trilha, IC95% por pessoa (bootstrap)", f"{pct(np.percentile(bs, 2.5))} a {pct(np.percentile(bs, 97.5))}"))
+    pk = k.groupby(["pessoa", "cena", "sessao"])["tipo"].apply(lambda s: (s == "correto").all())
+    pu = u.groupby(["pessoa", "cena", "sessao"])["tipo"].apply(lambda s: (s == "rejeitado").all())
+    L.append(("passagens de cadastrados sem erro", f"{int(pk.sum())} de {len(pk)} ({pct(pk.mean())}; IC95% inf. {pct(cp(int(pk.sum()), len(pk))[0])})"))
+    L.append(("passagens de desconhecidos aceitas", f"{int((~pu).sum())} de {len(pu)} (IC95% sup. {pct(cp(int((~pu).sum()), len(pu))[1])})"))
+    sa = REC / "sem_anotacao.csv"
+    if sa.exists():
+        s = pd.read_csv(sa)
+        nn = int((~s["conferida"]).sum())
+        L.append(("sem anotação com nome / conferidas / não conferíveis", f"{len(s)} / {len(s) - nn} / {nn}"))
+        L.append(("FPIR por trilha no pior caso", f"{nn}/{len(u) + nn} = {pct(nn / (len(u) + nn), 2)} (IC95% sup. {pct(cp(nn, len(u) + nn)[1])})"))
+    c = k[k["tipo"] == "correto"]
+    tt = c["t_ate_nome_ms"].to_numpy(float) / 1000
+    L.append(("tempo até o nome (s): p50, p75, p90, p95, máx.", ", ".join(num(v) for v in np.percentile(tt, [50, 75, 90, 95, 100]))))
+    L.append(("tempo até o nome < 1 s / < 2 s / ≤ 3 s", f"{pct((tt < 1).mean(), 0)} / {pct((tt < 2).mean(), 0)} / {pct((tt <= 3).mean(), 1)}"))
+    for cena, gg in c.groupby("cena"):
+        x = gg["t_ate_nome_ms"].to_numpy(float) / 1000
+        L.append((f"tempo até o nome < 1 s ({cena}); p95", f"{pct((x < 1).mean(), 0)}; {num(np.percentile(x, 95))} s"))
+    tc = tempos_em_cena(t)
+    a_ = tc[tc["pessoa"].notna()]
+    span = a_.groupby(["run", "pessoa"]).agg(i=("q_nasce", "min"), f=("q_fim", "max"))
+    L.append(("tempo de uma pessoa em cena, rastreada (s, mediana)", num(((span["f"] - span["i"] + 1) / 30).median())))
+    cc = tc[tc["tipo"] == "correto"]
+    resta = (cc["q_fim"] - cc["q_nasce"] + 1) / 30 - cc["t_ate_nome_ms"] / 1000
+    L.append(("tempo em cena depois do nome (s): mín., mediana", f"{num(resta.min(), 2)}, {num(resta.median())}"))
+    L.append(("nome antes de a trilha terminar", pct((resta > 0).mean(), 0)))
+    pq = pd.read_csv(REC / "por_tamanho.csv") if (REC / "por_tamanho.csv").exists() else None
+    if pq is not None:
+        for _, r in pq.iterrows():
+            L.append((f"quadros com o nome certo, rosto {r.iloc[0]}", pct(float(r["nome_certo"]))))
+
+    # T7b: ritmo
+    L.append(("— T7b: ritmo da câmera (mediana das execuções)", ""))
+    ri = pd.read_csv(TS / "ritmo.csv").set_index("config")
+    for cfg in ri.index:
+        L.append((f"{cfg}: CPU, potência (W)", f"{num(ri.loc[cfg, 'cpu_pct'], 0)}%, {num(ri.loc[cfg, 'pmic_w'])}"))
+    L.append(("redução de potência: ritmo 30 × sem limite", pct(1 - ri.loc["ritmo_resposta_p1", "pmic_w"] / ri.loc["sistema_resposta", "pmic_w"], 0)))
+
+    # T8: estabilidade térmica
+    t8 = sorted(R.glob("T8_*"))
+    if t8 and (t8[-1] / "e6_resumo.csv").exists():
+        L.append(("— T8: 30 min contínuos (modo vazão)", ""))
+        r8 = pd.read_csv(t8[-1] / "e6_resumo.csv")
+        for _, r in r8.iterrows():
+            L.append((r["run_id"][-3:], f"partida {num(r['temp_partida_c'])} °C; FPS 2 min {num(r['fps_2min_iniciais'])} → 5 min finais "
+                                        f"{num(r['fps_5min_finais'])} ({num(r['variacao_pct'])}%); máx. {num(r['temp_max_c'])} °C; "
+                                        f"freq. mín. {num(r['freq_min_mhz'], 0)} MHz; throttling novo {r['throttling_novo']}; {num(r['p_media_w'], 2)} W"))
+
+    linhas = ["# Números citados no texto", "", "Gerado por `analysis/numeros_texto.py` a partir dos arquivos de resultados.", "",
+              "| Medida | Valor |", "|---|---|"]
+    for m, v in L:
+        linhas.append(f"| **{m}** | |" if m.startswith("—") else f"| {m} | {v} |")
+    a.saida.write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    print("\n".join(linhas))
+
+
+if __name__ == "__main__":
+    main()

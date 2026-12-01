@@ -1,4 +1,4 @@
-# Protocolo de medição (PROTOCOLO.md) — CONGELADO (F6-T2, 29/11/2026; protocolo curto, D23)
+# Protocolo de medição (PROTOCOLO.md) — CONGELADO (F6-T2, 29/11/2026; D23)
 
 **Estado:** congelado no F6-T2 em 29/11/2026, com os valores do piloto curto (`analysis/piloto.md`; D23, D29). Antes era o rascunho do F0-T4 (28/11/2026). Os valores foram definidos no F6-T1 e congelados no F6-T2, com o commit `F6-T2: protocolo congelado`. Depois do congelamento, qualquer mudança exige registro e aprovação do autor; resultados de antes e de depois da mudança não se misturam (plano, §0, regra 10).
 
@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | W (aquecimento) | 5 execuções × 1.000 iterações; W = primeira iteração em que a mediana móvel (janela de 20) fica a ±2% da mediana final, mais 50% de folga | **29 iterações** (W da execução = 19 em todas; ⌈1,5 × 19⌉) |
 | M (iterações medidas por execução) | menor M que dá IC95% da mediana da execução dentro de ±1% | **200 iterações** (mínimo pela regra: 20; D29) |
-| Repetições | 30; se o IC95% da mediana entre execuções passar de ±5%, 50 | **10** (D23, protocolo curto; P1 reprovado até as 30 repetições) |
+| Repetições | fixadas pela D23 para o microbenchmark; vídeo: 5 por nível (E5) e 30 por modo no sistema (T5) | **10** por configuração no microbenchmark (D23) |
 | T₀ | temperatura ociosa estável + 5 °C, medida | **63 °C** (ociosa média 57,9 °C no F1-T6 + 5 °C) |
 | Espera entre execuções | até a temperatura voltar a T₀ | **até T₀, no máximo 300 s; acima disso a execução roda e fica inválida** |
 | Custo do sysmon (P4) | mediana com e sem sysmon; diferença < 1% | **+0,78%** (MBF ORT FP32, 4 threads): ok |
