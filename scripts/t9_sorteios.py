@@ -46,6 +46,29 @@ def _processar(self, volta, recortes, quadro=-1):
 video.Decisor.processar = _processar
 
 
+class QuadrosDoDisco:
+    """Lista de quadros lida do disco sob demanda (mesma leitura e redução de `video.carregar_trecho`), para não
+    manter o vídeo inteiro na memória; o pipeline só usa `len()` e o índice."""
+
+    def __init__(self, pasta: Path, nums: list[int], tam=video.TAM):
+        self.pasta, self.nums, self.tam = pasta, list(nums), tam
+
+    def __len__(self):
+        return len(self.nums)
+
+    def __getitem__(self, i):
+        img = cv2.imread(str(self.pasta / f"{self.nums[i]:08d}.jpg"))
+        return cv2.resize(img, self.tam, interpolation=cv2.INTER_AREA)
+
+
+def trecho_leve(ck: Path, seq: str):
+    gt = ler_groundtruth(ck / "groundtruth" / f"{seq}.xml")
+    nums = sorted(gt)
+    sx, sy = video.TAM[0] / 800.0, video.TAM[1] / 600.0
+    gts = [[(o.pessoa, ((o.esq[0] + o.dir[0]) / 2 * sx, (o.esq[1] + o.dir[1]) / 2 * sy)) for o in gt[q]] for q in nums]
+    return QuadrosDoDisco(ck / "quadros" / seq, nums), gts, nums
+
+
 def jesorsky(pts, ol):
     io = ol.dist_olhos
     return max(np.linalg.norm(np.asarray(pts[0]) - np.array(ol.esq)), np.linalg.norm(np.asarray(pts[1]) - np.array(ol.dir))) / io
@@ -114,7 +137,7 @@ def main():
         run = f"t9_{seq.replace('.', '_')}"
         if (a.saida / "manifest" / f"{run}.json").exists():
             continue
-        quadros, gts, nums = video.carregar_trecho(ck, seq)
+        quadros, gts, nums = trecho_leve(ck, seq)
         REG.clear()
         r = s.executar(quadros, modo="resposta", nums=nums, gts=gts)
         gravar_registro(r, a.saida / "registro" / run)
